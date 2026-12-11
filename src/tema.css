@@ -1,0 +1,444 @@
+/* Tema NextCo: colori, temi Chiaro / Scuro / Grigio, cornice e menù laterale.
+   Il progetto lo importa DOPO "tailwindcss", "tw-animate-css" e "shadcn/tailwind.css" (vedi README). */
+
+/* Il tema Grigio è un tema scuro: valgono anche per lui tutti i ritocchi dark: */
+@custom-variant dark (&:is(.dark *, .grigio *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-livello-1: var(--livello-1);
+  --color-livello-2: var(--livello-2);
+  --color-livello-3: var(--livello-3);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: var(--livello-1);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.53 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --radius: 0.375rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+  /* Livelli sopra lo sfondo: ognuno un po' più scuro (nel tema scuro più chiaro) del precedente */
+  --livello-1: oklch(0.985 0 0);
+  --livello-2: oklch(0.97 0 0);
+  --livello-3: oklch(0.955 0 0);
+}
+
+.dark,
+.grigio {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: var(--livello-1);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+  --livello-1: oklch(0.205 0 0);
+  --livello-2: oklch(0.269 0 0);
+  --livello-3: oklch(0.33 0 0);
+}
+
+/* Tema Grigio: grigio scuro opaco e caldo, arancione solo come accento (pulsanti principali, contorno dei campi, voce attiva del menù).
+   Eredita tutto da .dark (sopra) e cambia solo questi colori */
+.grigio {
+  color-scheme: dark;
+  --background: #1b1a18;
+  --foreground: oklch(0.96 0.003 80);
+  --card-foreground: oklch(0.96 0.003 80);
+  --popover: #22211f;
+  --popover-foreground: oklch(0.96 0.003 80);
+  --primary: oklch(0.66 0.125 47);
+  --primary-foreground: oklch(0.2 0.01 50);
+  --secondary: #2b2a26;
+  --secondary-foreground: oklch(0.96 0.003 80);
+  --muted: #2b2a26;
+  --muted-foreground: oklch(0.72 0.006 70);
+  --accent: #2b2a26;
+  --accent-foreground: oklch(0.96 0.003 80);
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.66 0.125 47);
+  --sidebar: #1b1a18;
+  --sidebar-foreground: oklch(0.86 0.004 70);
+  --sidebar-primary: oklch(0.66 0.125 47);
+  --sidebar-primary-foreground: oklch(0.2 0.01 50);
+  --sidebar-accent: #2b2a26;
+  --sidebar-accent-foreground: oklch(0.97 0.003 80);
+  --sidebar-border: oklch(1 0 0 / 7%);
+  --sidebar-ring: oklch(0.66 0.125 47);
+  --livello-1: #22211f;
+  --livello-2: #2b2a26;
+  --livello-3: #33312d;
+}
+/* Voce attiva del menù come un tasto in rilievo (Scuro e Grigio); icona arancione solo nel Grigio */
+:is(.dark, .grigio) [data-sidebar="menu-button"][data-active],
+:is(.dark, .grigio) [data-sidebar="menu-sub-button"][data-active] {
+  box-shadow: inset 0 0 0 1px oklch(1 0 0 / 7%), 0 1px 2px oklch(0 0 0 / 35%);
+}
+/* Scuro: come Taskplus, contorno scuro e una luce sul bordo alto */
+.dark [data-sidebar="menu-button"][data-active],
+.dark [data-sidebar="menu-sub-button"][data-active] {
+  box-shadow: 0 0 0 1px oklch(0 0 0 / 60%), inset 0 1px 0 oklch(1 0 0 / 6%);
+}
+/* Chiaro: tasto bianco in rilievo sul menù quasi bianco (con il solo grigio di base non si vedeva) */
+html:not(.dark, .grigio) [data-sidebar="menu-button"][data-active],
+html:not(.dark, .grigio) [data-sidebar="menu-sub-button"][data-active] {
+  background-color: var(--background);
+  box-shadow: 0 0 0 1px oklch(0 0 0 / 8%), 0 1px 2px oklch(0 0 0 / 8%);
+}
+/* Tutti i temi: cornice (nera negli scuri, grigio chiaro nel Chiaro), barra in alto sulla cornice, app staccata con angoli arrotondati
+   (scheda 1 = menù) e contenuto in un pannello in tinta unita appena diverso (scheda 2) (solo da md in su; sul telefono solo barra e pannello) */
+:root {
+  --cornice: #ebebeb; /* = COLORI_BARRA.light */
+  --pannello: oklch(1 0 0);
+  --pannello-ombra: 0 0 0 1px oklch(0 0 0 / 6%), 0 1px 3px oklch(0 0 0 / 6%);
+  --barra-scorrimento: #cfcfcf;
+  --barra-scorrimento-sopra: #a8a8a8;
+  --bordo-scheda: oklch(0 0 0 / 12%); /* bordo della scheda grande: sul grigio della cornice quello normale non si vede */
+}
+.dark,
+.grigio {
+  --bordo-scheda: oklch(1 0 0 / 10%);
+  --pannello-ombra: 0 0 0 1px oklch(1 0 0 / 6%), 0 1px 3px oklch(0 0 0 / 35%);
+}
+.dark {
+  --cornice: #050505; /* = COLORI_BARRA.dark */
+  /* Colori presi dai pixel del riferimento Taskplus (scelta dell'utente) */
+  --sidebar: #151517;
+  --pannello: #1b1b1d; /* contenuto attaccato al menù, appena più chiaro */
+  --background: #1b1b1d;
+  --foreground: #ededef;
+  --card-foreground: #ededef;
+  --popover: #222224; /* = COLORI_PANNELLO.dark */
+  --popover-foreground: #ededef;
+  --secondary: #29292b;
+  --muted: #29292b;
+  --muted-foreground: #96969b;
+  --accent: #29292b;
+  --border: oklch(1 0 0 / 7%);
+  --input: oklch(1 0 0 / 11%);
+  --sidebar-foreground: #ededef;
+  --sidebar-accent: #272729;
+  --sidebar-border: oklch(1 0 0 / 6%);
+  --livello-1: #252527;
+  --livello-2: #2c2c2e;
+  --livello-3: #333336;
+  --barra-scorrimento: #3a3a3a;
+  --barra-scorrimento-sopra: #575757;
+}
+.grigio {
+  --cornice: #0e0d0b; /* = COLORI_BARRA.grigio */
+  /* pannello del contenuto (scheda 2) in tinta unita, appena più chiaro del menù (scheda 1) */
+  --pannello: #1e1d1b;
+  --barra-scorrimento: #3a3833;
+  --barra-scorrimento-sopra: #57544d;
+}
+body {
+  background: var(--cornice);
+}
+html .barra-app {
+  background: var(--cornice);
+  backdrop-filter: none;
+  border-bottom-color: transparent;
+}
+html [data-slot="sidebar-inset"] {
+  background: var(--pannello) fixed;
+}
+@media (min-width: 768px) {
+  html [data-slot="sidebar-wrapper"] {
+    height: 100svh;
+    min-height: 0;
+    padding: 3rem 0.625rem 0.625rem;
+    background: var(--cornice);
+  }
+  html .barra-app {
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 3rem;
+  }
+  html [data-slot="sidebar-container"] {
+    top: 3rem;
+    bottom: 0.625rem;
+    left: 0.625rem;
+    height: auto;
+    border: 0;
+  }
+  /* Bordo attorno alla scheda grande (menù + contenuto come un pezzo unico, scelta dell'utente) */
+  html [data-slot="sidebar-inner"] {
+    border-radius: 0.5rem 0 0 0.5rem;
+    border: 1px solid var(--bordo-scheda);
+    border-right: 0;
+  }
+  /* Parte destra dell'app: il contenuto è attaccato al menù (come Taskplus, scelta dell'utente), diviso solo da una riga */
+  html [data-slot="sidebar-inset"] {
+    height: 100%;
+    overflow: hidden;
+    background: var(--pannello);
+    border: 1px solid var(--bordo-scheda);
+    border-left: 1px solid var(--sidebar-border);
+    border-radius: 0 0.5rem 0.5rem 0;
+  }
+  /* Pannello del contenuto: scorre al suo interno */
+  html [data-slot="sidebar-inset"] > div:last-child {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+  }
+}
+/* Grigio: campi "incassati", più scuri della superficie (come la ricerca nel riferimento) */
+/* (anche i pulsanti che fanno da campo: data, persone… = outline con font-normal; non le tendine con un colore loro = data-colorato) */
+.grigio :is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"]:not([data-colorato]), [data-slot="input-group"], button[data-variant="outline"].font-normal) {
+  background-color: #181715; /* più scuro delle card, ma non nero come la cornice */
+}
+/* Schede in rilievo: sfumatura dall'alto (più chiara) al basso (più scura) come Taskplus e ombra morbida sotto (solo quelle sullo sfondo, non quelle dentro una scheda) */
+:is(.dark, .grigio) [data-slot="card"],
+:is(.dark, .grigio) .rounded-md.border.bg-livello-1:not([data-slot="card"] *) {
+  background-image: linear-gradient(180deg, oklch(1 0 0 / 2%) 0%, transparent 45%, oklch(0 0 0 / 10%) 100%);
+  box-shadow:
+    0 0 0 1px oklch(1 0 0 / 7%),
+    inset 0 1px 0 oklch(1 0 0 / 5%),
+    0 2px 4px oklch(0 0 0 / 22%),
+    0 12px 28px -10px oklch(0 0 0 / 55%);
+}
+:is(.dark, .grigio) .rounded-md.border.bg-livello-1:not([data-slot="card"] *) {
+  border-color: transparent;
+}
+/* Chiaro: stessa luce obliqua (qui un velo bianco sul grigio quasi bianco delle card) e ombra morbida, più leggere;
+   il contorno (1px) va rimesso qui perché il ring della card è anch'esso un'ombra */
+html:not(.dark, .grigio) [data-slot="card"],
+html:not(.dark, .grigio) .rounded-md.border.bg-livello-1:not([data-slot="card"] *) {
+  background-image: linear-gradient(180deg, oklch(1 0 0 / 60%) 0%, transparent 45%, oklch(0 0 0 / 2.5%) 100%);
+  box-shadow:
+    0 0 0 1px oklch(0 0 0 / 8%),
+    0 1px 2px oklch(0 0 0 / 5%),
+    0 10px 24px -12px oklch(0 0 0 / 14%);
+}
+/* Card piccole dentro le card (es. Scaduti/Oggi/Da fare): stessa sfumatura, più marcata come in Taskplus */
+:is(.dark, .grigio) .rounded-lg.border.bg-livello-2 {
+  background-image: linear-gradient(180deg, oklch(1 0 0 / 2%) 0%, oklch(0 0 0 / 14%) 100%);
+}
+html:not(.dark, .grigio) .rounded-lg.border.bg-livello-2 {
+  background-image: linear-gradient(180deg, oklch(1 0 0 / 70%) 0%, oklch(0 0 0 / 2%) 100%);
+}
+/* Righe di separazione del menù (come Taskplus): incise, una linea scura con un filo di luce sotto negli scuri */
+[data-sidebar="separator"],
+.separa-sopra::before {
+  background: var(--sidebar-border);
+}
+:is(.dark, .grigio) [data-sidebar="separator"],
+:is(.dark, .grigio) .separa-sopra::before {
+  background: oklch(0 0 0 / 55%);
+  box-shadow: 0 1px 0 oklch(1 0 0 / 5%);
+}
+.separa-sopra {
+  position: relative;
+  margin-top: 0.5rem;
+  padding-top: 0.75rem;
+}
+.separa-sopra::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+}
+/* Riquadro dell'azienda in cima al menù: in rilievo (bordo e fondo più chiaro, scelta dell'utente) */
+[data-sidebar="header"] [data-sidebar="menu-button"] {
+  background-color: var(--background);
+  box-shadow: 0 0 0 1px oklch(0 0 0 / 9%), 0 1px 2px oklch(0 0 0 / 8%);
+}
+:is(.dark, .grigio) [data-sidebar="header"] [data-sidebar="menu-button"] {
+  background-color: var(--sidebar-accent);
+  box-shadow: 0 0 0 1px oklch(0 0 0 / 60%), inset 0 0 0 1px oklch(1 0 0 / 6%), inset 0 1px 0 oklch(1 0 0 / 5%);
+}
+/* Riquadro dell'utente in fondo: più scuro e discreto di quello dell'azienda (scelta dell'utente) */
+[data-sidebar="footer"] [data-sidebar="menu-button"] {
+  background-color: oklch(0 0 0 / 3%);
+  box-shadow: 0 0 0 1px oklch(0 0 0 / 7%);
+}
+:is(.dark, .grigio) [data-sidebar="footer"] [data-sidebar="menu-button"] {
+  background-color: oklch(0 0 0 / 22%);
+  box-shadow: 0 0 0 1px oklch(1 0 0 / 6%);
+}
+[data-sidebar="footer"] [data-sidebar="menu-button"]:hover,
+[data-sidebar="header"] [data-sidebar="menu-button"]:hover {
+  background-color: var(--sidebar-accent);
+}
+:is(.dark, .grigio) [data-sidebar="footer"] [data-sidebar="menu-button"]:hover,
+:is(.dark, .grigio) [data-sidebar="header"] [data-sidebar="menu-button"]:hover {
+  background-color: var(--livello-3);
+}
+.grigio [data-sidebar="menu-button"][data-active] > svg,
+.grigio [data-sidebar="menu-sub-button"][data-active] > svg,
+.grigio [data-sidebar="menu-button"][data-sezione="true"] > svg:first-child {
+  color: var(--sidebar-primary);
+}
+/* Tutti i temi: barra di scorrimento sottile, arrotondata, senza frecce, nei colori del tema */
+html::-webkit-scrollbar,
+html ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+html::-webkit-scrollbar-track,
+html ::-webkit-scrollbar-track,
+html::-webkit-scrollbar-corner,
+html ::-webkit-scrollbar-corner {
+  background: transparent;
+}
+html::-webkit-scrollbar-thumb,
+html ::-webkit-scrollbar-thumb {
+  background: var(--barra-scorrimento);
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
+}
+html::-webkit-scrollbar-thumb:hover,
+html ::-webkit-scrollbar-thumb:hover {
+  background: var(--barra-scorrimento-sopra);
+  background-clip: padding-box;
+}
+html::-webkit-scrollbar-button,
+html ::-webkit-scrollbar-button {
+  display: none;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+/* Avvisi (Sonner): x dentro l'avviso, a destra e centrata in altezza, senza cerchio, col colore del testo; titolo su una riga con i puntini.
+   Fuori da @layer: lo stile di Sonner arriva dopo, a pagina aperta, e va battuto con selettori più precisi */
+[data-sonner-toast] {
+  --toast-close-button-start: auto; /* non "unset": su una variabile copierebbe il valore dello stile di Sonner */
+  --toast-close-button-end: 12px;
+  --toast-close-button-transform: translateY(-50%);
+}
+[data-sonner-toaster] [data-sonner-toast][data-styled="true"]:has([data-close-button]) {
+  padding-right: 40px;
+}
+[data-sonner-toaster] [data-sonner-toast] [data-close-button],
+[data-sonner-toaster] [data-rich-colors="true"][data-sonner-toast][data-type] [data-close-button] {
+  top: 50%;
+  background: transparent;
+  border-color: transparent;
+  color: inherit;
+  opacity: 0.7;
+}
+[data-sonner-toaster] [data-sonner-toast] [data-close-button]:hover,
+[data-sonner-toaster] [data-rich-colors="true"][data-sonner-toast][data-type] [data-close-button]:hover {
+  background: transparent;
+  border-color: transparent;
+  opacity: 1;
+}
+[data-sonner-toaster] [data-sonner-toast] [data-close-button] svg {
+  width: 16px;
+  height: 16px;
+}
+[data-sonner-toast] [data-title] {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* App installata sul computer senza barra del titolo (display_override nel manifest): la nostra barra lascia spazio
+   ai tasti della finestra a destra e si trascina per spostare la finestra; pulsanti e campi restano cliccabili */
+@media (display-mode: window-controls-overlay) {
+  .barra-app,
+  [data-sidebar="header"] {
+    app-region: drag;
+    -webkit-app-region: drag;
+  }
+  .barra-app {
+    padding-right: calc(100vw - env(titlebar-area-x, 0px) - env(titlebar-area-width, 100vw) + 0.5rem);
+  }
+  .barra-app :is(button, a, input, select, [role="combobox"]),
+  [data-sidebar="header"] :is(button, a, input, select, [role="combobox"]) {
+    app-region: no-drag;
+    -webkit-app-region: no-drag;
+  }
+}
