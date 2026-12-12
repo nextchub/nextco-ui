@@ -45,7 +45,8 @@ export function Guscio({ icona, titolo, sottotitolo, menu, utente, extra, barra,
           <SidebarHeader className="px-(--lato) pt-3">
             <SidebarMenu>
               <SidebarMenuItem>
-                <SidebarMenuButton size="lg" render={<div />} className="h-13 rounded-sm p-2.5">
+                {/* Il clic ricarica la pagina (scelta dell'utente) */}
+                <SidebarMenuButton size="lg" onClick={() => location.reload()} title="Aggiorna la pagina" className="h-13 cursor-pointer rounded-sm p-2.5">
                   <IconaMenu>{icona}</IconaMenu>
                   <div className="grid min-w-0 flex-1 text-left text-sm leading-tight transition-opacity duration-200 group-data-[collapsible=icon]:opacity-0">
                     <span className="truncate font-semibold">{titolo}</span>

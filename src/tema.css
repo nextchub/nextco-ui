@@ -323,13 +323,21 @@ html:not(.dark, .grigio) .rounded-lg.border.bg-livello-2 {
 }
 /* Riquadro dell'azienda in cima al menù: in rilievo (bordo e fondo più chiaro, scelta dell'utente) */
 [data-sidebar="header"] [data-sidebar="menu-button"]:is(*, :hover) {
-  color: inherit; /* fermo col mouse sopra: non è cliccabile */
+  color: inherit;
+  transition: background-color 150ms;
   background-color: var(--background);
   box-shadow: 0 0 0 1px oklch(0 0 0 / 9%), 0 1px 2px oklch(0 0 0 / 8%);
 }
 :is(.dark, .grigio) [data-sidebar="header"] [data-sidebar="menu-button"]:is(*, :hover) {
   background-color: var(--sidebar-accent);
   box-shadow: 0 0 0 1px oklch(0 0 0 / 60%), inset 0 0 0 1px oklch(1 0 0 / 6%), inset 0 1px 0 oklch(1 0 0 / 5%);
+}
+/* Cliccabile (ricarica la pagina): col mouse sopra si schiarisce appena, come il riquadro dell'utente */
+[data-sidebar="header"] [data-sidebar="menu-button"]:hover {
+  background-color: color-mix(in oklab, var(--background), black 3%);
+}
+:is(.dark, .grigio) [data-sidebar="header"] [data-sidebar="menu-button"]:hover {
+  background-color: color-mix(in oklab, var(--sidebar-accent), white 4%);
 }
 /* Menù stretto alle icone: logo e iniziali dell'utente restano senza riquadro, ma alti uguali, così le voci non si spostano (scelta dell'utente), neanche col mouse sopra */
 html [data-collapsible="icon"] :is([data-sidebar="header"], [data-sidebar="footer"]) [data-sidebar="menu-button"]:is(*, :hover) {
