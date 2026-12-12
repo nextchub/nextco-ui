@@ -30,8 +30,8 @@ export function Guscio({ titolo, sottotitolo, menu, barra, piede, apertoIniziale
           <SidebarHeader className="px-2 pt-2">
             <SidebarMenu>
               <SidebarMenuItem>
-                <SidebarMenuButton size="lg" render={<div />} className="h-11 rounded-sm p-1.5">
-                  <LogoNextCo lato={32} />
+                <SidebarMenuButton size="lg" render={<div />} className="h-10 rounded-sm px-1 py-1.5">
+                  <LogoNextCo lato={28} />
                   <div className="grid min-w-0 flex-1 text-left text-sm leading-tight transition-opacity duration-200 group-data-[collapsible=icon]:opacity-0">
                     <span className="truncate font-semibold">{titolo}</span>
                     {sottotitolo && <span className="truncate text-xs text-muted-foreground">{sottotitolo}</span>}
