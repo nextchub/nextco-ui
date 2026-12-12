@@ -330,8 +330,8 @@ html:not(.dark, .grigio) .rounded-lg.border.bg-livello-2 {
   background-color: var(--sidebar-accent);
   box-shadow: 0 0 0 1px oklch(0 0 0 / 60%), inset 0 0 0 1px oklch(1 0 0 / 6%), inset 0 1px 0 oklch(1 0 0 / 5%);
 }
-/* Menù stretto alle icone: il logo resta senza riquadro, ma alto uguale, così le voci sotto non si spostano (scelta dell'utente), neanche col mouse sopra */
-html [data-collapsible="icon"] [data-sidebar="header"] [data-sidebar="menu-button"]:is(*, :hover) {
+/* Menù stretto alle icone: logo e iniziali dell'utente restano senza riquadro, ma alti uguali, così le voci non si spostano (scelta dell'utente), neanche col mouse sopra */
+html [data-collapsible="icon"] :is([data-sidebar="header"], [data-sidebar="footer"]) [data-sidebar="menu-button"]:is(*, :hover) {
   background-color: transparent;
   box-shadow: none;
 }

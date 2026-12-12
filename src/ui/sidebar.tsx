@@ -62,6 +62,18 @@ function useMolla() {
     : { type: "spring" as const, visualDuration: 0.3, bounce: 0 }
 }
 
+// nextco-ui: logo e iniziali dell'utente, 32px da aperto; da stretto rimpiccioliscono a 28px e si centrano con le icone (scelta dell'utente)
+function useRestringi() {
+  const { state, isMobile } = useSidebar()
+  const stretto = state === "collapsed" && !isMobile
+  return {
+    initial: false as const,
+    animate: stretto ? { x: -6, scale: 0.875 } : { x: 0, scale: 1 },
+    transition: useMolla(),
+    style: { originX: 0 },
+  }
+}
+
 function SidebarProvider({
   defaultOpen = true,
   open: openProp,
@@ -745,5 +757,6 @@ export {
   SidebarSeparator,
   SidebarTrigger,
   useMolla,
+  useRestringi,
   useSidebar,
 }

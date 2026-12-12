@@ -3,30 +3,31 @@
 import { motion } from "motion/react";
 import type { ReactNode } from "react";
 import { CambiaTema } from "./cambia-tema";
+import { ColoreBarra } from "./colore-barra";
 import { LogoNextCo } from "./logo";
 import { Separator } from "./ui/separator";
 import {
   Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton,
-  SidebarMenuItem, SidebarProvider, SidebarRail, SidebarSeparator, SidebarTrigger, useMolla, useSidebar,
+  SidebarMenuItem, SidebarProvider, SidebarRail, SidebarSeparator, SidebarTrigger, useRestringi,
 } from "./ui/sidebar";
 import { TooltipProvider } from "./ui/tooltip";
+import { UtenteMenu, type Utente } from "./utente-menu";
 
 type Props = {
   titolo: string;
   sottotitolo?: string;
   menu: ReactNode; // voci del menù (es. <MenuVoci />)
-  barra?: ReactNode; // bottoni della barra in alto, prima del tema
-  piede?: ReactNode; // in fondo al menù (es. Esci)
+  utente: Utente; // riquadro in fondo al menù, sempre presente
+  extra?: ReactNode; // icone della barra in alto, subito dopo il tema
+  barra?: ReactNode; // bottoni della pagina nella barra in alto, dopo le icone
   apertoIniziale?: boolean; // menù aperto o stretto alle icone: leggerlo dal cookie "sidebar_state"
   children: ReactNode;
 };
 
-// Logo in cima al menù: 32px da aperto; da stretto rimpicciolisce a 28px e si centra sopra le icone (scelta dell'utente)
+// Logo in cima al menù
 function LogoMenu() {
-  const { state, isMobile } = useSidebar();
-  const stretto = state === "collapsed" && !isMobile;
   return (
-    <motion.div initial={false} animate={stretto ? { x: -6, scale: 0.875 } : { x: 0, scale: 1 }} transition={useMolla()} style={{ originX: 0 }}>
+    <motion.div {...useRestringi()}>
       <LogoNextCo lato={32} />
     </motion.div>
   );
@@ -34,9 +35,10 @@ function LogoMenu() {
 
 // Guscio delle pagine NextCo: menù laterale (aperto, stretto alle icone, a scomparsa sul telefono) e barra in alto.
 // Da 768 px in su il contenuto scorre nel suo pannello (tema.css), non nella finestra.
-export function Guscio({ titolo, sottotitolo, menu, barra, piede, apertoIniziale = true, children }: Props) {
+export function Guscio({ titolo, sottotitolo, menu, utente, extra, barra, apertoIniziale = true, children }: Props) {
   return (
     <TooltipProvider>
+      <ColoreBarra />
       <SidebarProvider defaultOpen={apertoIniziale}>
         <Sidebar collapsible="icon">
           <SidebarHeader className="px-2 pt-2">
@@ -56,20 +58,24 @@ export function Guscio({ titolo, sottotitolo, menu, barra, piede, apertoIniziale
           <SidebarContent>
             <SidebarGroup className="px-2 py-0">{menu}</SidebarGroup>
           </SidebarContent>
-          {piede && (
-            <>
-              <SidebarSeparator className="mx-2 data-horizontal:w-auto" />
-              <SidebarFooter className="p-2">{piede}</SidebarFooter>
-            </>
-          )}
+          <SidebarSeparator className="mx-2 data-horizontal:w-auto" />
+          <SidebarFooter className="p-2"><UtenteMenu {...utente} /></SidebarFooter>
           <SidebarRail />
         </Sidebar>
         <SidebarInset className="min-w-0">
-          <header className="barra-app sticky top-0 z-40 flex min-h-12 flex-wrap items-center gap-2 border-b bg-background/50 px-4 py-2 backdrop-blur-md lg:px-6">
-            <SidebarTrigger className="-ml-1" aria-label="Mostra o nascondi il menù" />
+          {/* Tutto a sinistra (scelta dell'utente): a destra, nell'app installata, ci sono i tasti della finestra e ogni tanto l'indirizzo
+              del sito, che Chrome mostra quando cambia il tema. Da md in su l'icona del menù è in asse con quelle del menù stretto */}
+          <header className="barra-app sticky top-0 z-40 flex min-h-12 flex-wrap items-center gap-2 border-b bg-background/50 px-4 py-2 backdrop-blur-md md:pl-[23px]">
+            <SidebarTrigger className="-ml-1 md:ml-0" aria-label="Mostra o nascondi il menù" />
             <Separator orientation="vertical" className="mx-1 h-6 w-px data-vertical:self-center" />
-            <div className="flex flex-1 flex-wrap items-center gap-2">{barra}</div>
             <CambiaTema />
+            {extra}
+            {barra && (
+              <>
+                <Separator orientation="vertical" className="mx-1 h-6 w-px data-vertical:self-center" />
+                <div className="flex flex-1 flex-wrap items-center gap-2">{barra}</div>
+              </>
+            )}
           </header>
           <div className="p-4 md:p-6">{children}</div>
         </SidebarInset>
