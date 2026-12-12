@@ -1,0 +1,55 @@
+Copyright (c) 2026 NextCo. Tutti i diritti riservati.
+
+ITALIANO
+
+Questo codice è pubblico solo per essere consultato. Senza un permesso scritto
+di NextCo non è consentito, in tutto o in parte e anche in forma modificata:
+- copiarlo o riutilizzarlo in altri progetti, commerciali o no;
+- modificarlo o crearne opere derivate;
+- distribuirlo, pubblicarlo, concederlo in licenza o venderlo;
+- usare il nome e il logo NextCo.
+
+Restano validi i diritti previsti dalla legge e quelli che i Termini di
+servizio di GitHub riconoscono ai suoi utenti (vedere e fare fork su GitHub).
+Il codice è fornito "così com'è", senza alcuna garanzia.
+
+ENGLISH
+
+Copyright (c) 2026 NextCo. All rights reserved.
+
+This code is public for viewing only. Without prior written permission from
+NextCo you may not, in whole or in part, modified or not: copy it or reuse it
+in other projects, commercial or otherwise; modify it or create derivative
+works; distribute, publish, sublicense or sell it; use the NextCo name or logo.
+
+Rights granted by law, and those that GitHub's Terms of Service grant to its
+users (viewing and forking on GitHub), are unaffected.
+The code is provided "as is", without warranty of any kind.
+
+PARTI DI TERZI / THIRD-PARTY PARTS
+
+Le parti derivate da shadcn/ui (in src/ui e src/hooks) restano soggette alla
+loro licenza, riportata qui sotto. / Parts derived from shadcn/ui (in src/ui
+and src/hooks) remain under their own license, reproduced below.
+
+MIT License
+
+Copyright (c) 2023 shadcn
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

@@ -5,7 +5,7 @@ Componenti in Base UI (shadcn stile `base-nova`). Si distribuisce il codice sorg
 
 ## Installazione in un progetto Next.js
 
-1. `npm install github:nextchub/nextco-ui#v3.0.0` (sempre un tag preciso: si cambia tag per aggiornare).
+1. `npm install github:nextchub/nextco-ui#v3.0.1` (sempre un tag preciso: si cambia tag per aggiornare).
 2. `next.config.ts`: `transpilePackages: ["nextco-ui"]`.
 3. `src/app/globals.css`, in cima:
    ```css
@@ -89,3 +89,7 @@ dentro la nostra barra). Manifest e icone devono essere raggiungibili senza logi
 
 Tag `vX.Y.Z`; le prove per le anteprime sono `vX.Y.Z-rc.N`. I tag non si spostano mai.
 Sviluppo: `npm install`, `npm test`, `npm run typecheck`.
+
+## Licenza
+
+Tutti i diritti riservati: il codice si può consultare, non copiare né riutilizzare senza permesso scritto. Vedi [LICENSE](LICENSE).
