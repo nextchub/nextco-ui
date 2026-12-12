@@ -27,10 +27,10 @@ export function Guscio({ titolo, sottotitolo, menu, barra, piede, apertoIniziale
     <TooltipProvider>
       <SidebarProvider defaultOpen={apertoIniziale}>
         <Sidebar collapsible="icon">
-          <SidebarHeader className="px-2 pt-2">
+          <SidebarHeader className="px-1.5 pt-1.5">
             <SidebarMenu>
               <SidebarMenuItem>
-                <SidebarMenuButton size="lg" render={<div />} className="h-10 rounded-sm px-1 py-1.5">
+                <SidebarMenuButton size="lg" render={<div />} className="h-11 gap-2.5 rounded-sm p-1.5">
                   <LogoNextCo lato={28} />
                   <div className="grid min-w-0 flex-1 text-left text-sm leading-tight transition-opacity duration-200 group-data-[collapsible=icon]:opacity-0">
                     <span className="truncate font-semibold">{titolo}</span>
@@ -40,14 +40,14 @@ export function Guscio({ titolo, sottotitolo, menu, barra, piede, apertoIniziale
               </SidebarMenuItem>
             </SidebarMenu>
           </SidebarHeader>
-          <SidebarSeparator className="mx-2 my-1 data-horizontal:w-auto" />
+          <SidebarSeparator className="mx-1.5 my-1 data-horizontal:w-auto" />
           <SidebarContent>
-            <SidebarGroup className="px-2 pt-1">{menu}</SidebarGroup>
+            <SidebarGroup className="px-1.5 pt-1">{menu}</SidebarGroup>
           </SidebarContent>
           {piede && (
             <>
-              <SidebarSeparator className="mx-2 data-horizontal:w-auto" />
-              <SidebarFooter className="p-2">{piede}</SidebarFooter>
+              <SidebarSeparator className="mx-1.5 data-horizontal:w-auto" />
+              <SidebarFooter className="p-1.5">{piede}</SidebarFooter>
             </>
           )}
           <SidebarRail />
