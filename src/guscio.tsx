@@ -2,6 +2,7 @@
 
 import { motion } from "motion/react";
 import type { ReactNode } from "react";
+import { Base } from "./base";
 import { CambiaTema } from "./cambia-tema";
 import { ColoreBarra } from "./colore-barra";
 import { Separator } from "./ui/separator";
@@ -10,7 +11,8 @@ import {
   SidebarMenuItem, SidebarProvider, SidebarRail, SidebarSeparator, SidebarTrigger, useRestringi,
 } from "./ui/sidebar";
 import { TooltipProvider } from "./ui/tooltip";
-import { UtenteMenu, type Utente } from "./utente-menu";
+import type { Utente } from "./utente";
+import { UtenteMenu } from "./utente-menu";
 
 type Props = {
   icona: ReactNode; // icona del progetto, 32 px: sta in cima al menù (il logo NextCo è solo nel login)
@@ -20,6 +22,7 @@ type Props = {
   utente: Utente; // riquadro in fondo al menù, sempre presente
   extra?: ReactNode; // icone della barra in alto, subito dopo il tema
   barra?: ReactNode; // bottoni della pagina nella barra in alto, dopo le icone
+  base?: string; // inizio degli indirizzi del progetto, se non è la radice (es. "/vetrina"): lì sotto ci sono /impostazioni e /impostazioni/profilo
   apertoIniziale?: boolean; // menù aperto o stretto alle icone: leggerlo dal cookie "sidebar_state"
   children: ReactNode;
 };
@@ -32,13 +35,14 @@ function IconaMenu({ children }: { children: ReactNode }) {
 
 // Guscio delle pagine NextCo: menù laterale (aperto, stretto alle icone, a scomparsa sul telefono) e barra in alto.
 // Da 768 px in su il contenuto scorre nel suo pannello (tema.css), non nella finestra.
-export function Guscio({ icona, titolo, sottotitolo, menu, utente, extra, barra, apertoIniziale = true, children }: Props) {
+export function Guscio({ icona, titolo, sottotitolo, menu, utente, extra, barra, base = "", apertoIniziale = true, children }: Props) {
   return (
+    <Base value={base}>
     <TooltipProvider>
       <ColoreBarra />
       <SidebarProvider defaultOpen={apertoIniziale}>
         <Sidebar collapsible="icon">
-          <SidebarHeader className="px-2 pt-2">
+          <SidebarHeader className="px-(--lato) pt-3">
             <SidebarMenu>
               <SidebarMenuItem>
                 <SidebarMenuButton size="lg" render={<div />} className="h-13 rounded-sm p-2.5">
@@ -51,12 +55,12 @@ export function Guscio({ icona, titolo, sottotitolo, menu, utente, extra, barra,
               </SidebarMenuItem>
             </SidebarMenu>
           </SidebarHeader>
-          <SidebarSeparator className="mx-2 my-1 data-horizontal:w-auto" />
+          <SidebarSeparator className="mx-(--lato) my-1 data-horizontal:w-auto" />
           <SidebarContent>
-            <SidebarGroup className="px-2 py-0">{menu}</SidebarGroup>
+            <SidebarGroup className="px-(--lato) py-0">{menu}</SidebarGroup>
           </SidebarContent>
-          <SidebarSeparator className="mx-2 data-horizontal:w-auto" />
-          <SidebarFooter className="p-2"><UtenteMenu {...utente} /></SidebarFooter>
+          <SidebarSeparator className="mx-(--lato) data-horizontal:w-auto" />
+          <SidebarFooter className="px-(--lato) py-3"><UtenteMenu {...utente} /></SidebarFooter>
           <SidebarRail />
         </Sidebar>
         <SidebarInset className="min-w-0">
@@ -78,5 +82,6 @@ export function Guscio({ icona, titolo, sottotitolo, menu, utente, extra, barra,
         </SidebarInset>
       </SidebarProvider>
     </TooltipProvider>
+    </Base>
   );
 }

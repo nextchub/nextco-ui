@@ -35,11 +35,25 @@ import { Guscio, MenuVoci, type VoceMenu } from "nextco-ui";
 - `icona`: ogni progetto ha la sua (32 px), la stessa dell'app e della scheda del browser. Il logo NextCo sta solo nella pagina di accesso.
 - Barra in alto tutta a sinistra: menù | tema, `extra` (altre icone) | `barra` (bottoni della pagina). A destra niente: nell'app installata
   ci sono i tasti della finestra e, quando cambia il tema, per qualche secondo l'indirizzo del sito (lo mostra Chrome, non si può togliere).
-- `utente`: obbligatorio, riquadro in fondo al menù. `esci` = azione di uscita; senza, il riquadro non ha il menù ⋮.
-- `MenuVoci` ha già la ricerca in cima (casella "Cerca": filtra le voci, Invio apre la prima, Esc cancella).
+- `utente`: obbligatorio, riquadro in fondo al menù; apre Profilo, Impostazioni ed Esci (`esci` = azione di uscita; senza, la voce non c'è).
+- Ogni progetto ha `/impostazioni`, `/impostazioni/profilo` e `/impostazioni/tema` (vedi sotto). Se le pagine non partono dalla radice: `base="/vetrina"`.
+- `MenuVoci` aggiunge da sé Impostazioni in fondo, dopo una linea, e ha già la ricerca in cima (casella "Cerca": filtra le voci, Invio apre la prima, Esc cancella).
 - Alt+\ o Ctrl+\ apre e chiude il menù; l'apertura usa `motion` (va installato nel progetto).
 - Da 768 px in su il contenuto scorre dentro il suo pannello, non nella finestra.
 - Esporta anche i pezzi del menù (`SidebarMenu`, `SidebarMenuButton`, `useSidebar`…), `CambiaTema`, `TEMI`, `COLORI_BARRA`.
+
+### Impostazioni, Profilo e Tema
+
+Le crea il progetto, dentro un `layout.tsx` col suo `Guscio`:
+
+```tsx
+// src/app/impostazioni/page.tsx: elenco delle sottopagine, children = le sezioni del progetto
+<PaginaImpostazioni><Sezione titolo="Notifiche">…</Sezione></PaginaImpostazioni>
+// src/app/impostazioni/profilo/page.tsx: iniziali, nome, ruolo ed Esci, solo da leggere
+<PaginaProfilo utente={utente} />
+// src/app/impostazioni/tema/page.tsx: scelta del tema
+<PaginaTema />
+```
 
 ### Pagina di accesso
 

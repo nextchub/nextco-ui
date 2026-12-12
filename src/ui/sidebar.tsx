@@ -109,6 +109,12 @@ function SidebarProvider({
     [setOpenProp, open]
   )
 
+  // nextco-ui: Next tiene da parte le pagine già viste; quando una ricompare, il menù riprende l'ultima scelta (cookie)
+  React.useEffect(() => {
+    const scelta = document.cookie.match(/(?:^|; )sidebar_state=(true|false)/)?.[1]
+    if (scelta) _setOpen(scelta === "true")
+  }, [])
+
   // Helper to toggle the sidebar.
   const toggleSidebar = React.useCallback(() => {
     return isMobile ? setOpenMobile((open) => !open) : setOpen((open) => !open)
@@ -187,6 +193,8 @@ function Sidebar({
   const larghezza = fluido
     ? { width: state === "collapsed" ? SIDEBAR_WIDTH_ICON : SIDEBAR_WIDTH }
     : undefined
+  // nextco-ui: margine ai lati del menù, 12px da aperto e 8px da stretto (scelta dell'utente); cambia insieme alla larghezza
+  const lato = { "--lato": fluido && state === "collapsed" ? "8px" : "12px" }
   const molla = useMolla()
   const foglio = React.useRef<HTMLDivElement>(null)
 
@@ -219,6 +227,7 @@ function Sidebar({
           style={
             {
               "--sidebar-width": SIDEBAR_WIDTH_MOBILE,
+              ...lato,
             } as React.CSSProperties
           }
           side={side}
@@ -262,7 +271,7 @@ function Sidebar({
         data-slot="sidebar-container"
         data-side={side}
         initial={false}
-        animate={larghezza}
+        animate={{ ...larghezza, ...lato }}
         transition={molla}
         className={cn(
           !fluido && "transition-[left,right,width] duration-200 ease-linear",

@@ -4,6 +4,7 @@ export { CambiaTema } from "./cambia-tema";
 export { COLORI_BARRA, TEMI, type SceltaTema } from "./tema";
 export { Guscio } from "./guscio";
 export { MenuVoci, type VoceMenu } from "./menu-voci";
-export type { Utente } from "./utente-menu";
+export type { Utente } from "./utente";
 export { PaginaAccesso } from "./accesso";
 export { CampoPassword } from "./campo-password";
+export { PaginaImpostazioni, PaginaProfilo, PaginaTema, Sezione } from "./impostazioni";
