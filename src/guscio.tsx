@@ -4,7 +4,6 @@ import { motion } from "motion/react";
 import type { ReactNode } from "react";
 import { CambiaTema } from "./cambia-tema";
 import { ColoreBarra } from "./colore-barra";
-import { LogoNextCo } from "./logo";
 import { Separator } from "./ui/separator";
 import {
   Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton,
@@ -14,6 +13,7 @@ import { TooltipProvider } from "./ui/tooltip";
 import { UtenteMenu, type Utente } from "./utente-menu";
 
 type Props = {
+  icona: ReactNode; // icona del progetto, 32 px: sta in cima al menù (il logo NextCo è solo nel login)
   titolo: string;
   sottotitolo?: string;
   menu: ReactNode; // voci del menù (es. <MenuVoci />)
@@ -24,18 +24,15 @@ type Props = {
   children: ReactNode;
 };
 
-// Logo in cima al menù
-function LogoMenu() {
-  return (
-    <motion.div {...useRestringi()}>
-      <LogoNextCo lato={32} />
-    </motion.div>
-  );
+// Icona del progetto in cima al menù
+function IconaMenu({ children }: { children: ReactNode }) {
+  // size-8!: dentro i bottoni del menù le icone svg sarebbero forzate a 16 px
+  return <motion.div {...useRestringi()} className="[&>svg]:size-8!">{children}</motion.div>;
 }
 
 // Guscio delle pagine NextCo: menù laterale (aperto, stretto alle icone, a scomparsa sul telefono) e barra in alto.
 // Da 768 px in su il contenuto scorre nel suo pannello (tema.css), non nella finestra.
-export function Guscio({ titolo, sottotitolo, menu, utente, extra, barra, apertoIniziale = true, children }: Props) {
+export function Guscio({ icona, titolo, sottotitolo, menu, utente, extra, barra, apertoIniziale = true, children }: Props) {
   return (
     <TooltipProvider>
       <ColoreBarra />
@@ -45,7 +42,7 @@ export function Guscio({ titolo, sottotitolo, menu, utente, extra, barra, aperto
             <SidebarMenu>
               <SidebarMenuItem>
                 <SidebarMenuButton size="lg" render={<div />} className="h-13 rounded-sm p-2.5">
-                  <LogoMenu />
+                  <IconaMenu>{icona}</IconaMenu>
                   <div className="grid min-w-0 flex-1 text-left text-sm leading-tight transition-opacity duration-200 group-data-[collapsible=icon]:opacity-0">
                     <span className="truncate font-semibold">{titolo}</span>
                     {sottotitolo && <span className="truncate text-xs text-muted-foreground">{sottotitolo}</span>}

@@ -5,6 +5,7 @@ import { EllipsisVertical, LogOut } from "lucide-react";
 import { motion } from "motion/react";
 import { startTransition } from "react";
 import { iniziali } from "./iniziali";
+import { FINESTRA, VOCE } from "./ui/menu";
 import { SidebarMenu, SidebarMenuButton, SidebarMenuItem, useRestringi, useSidebar } from "./ui/sidebar";
 
 export type Utente = {
@@ -43,12 +44,9 @@ export function UtenteMenu({ nome, ruolo, esci }: Utente) {
             </SidebarMenuButton>
             <Menu.Portal>
               <Menu.Positioner side={isMobile ? "top" : "right"} align="end" sideOffset={8} className="isolate z-50">
-                <Menu.Popup className="min-w-40 rounded-lg bg-popover p-1 text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-none data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0">
-                  <Menu.Item
-                    onClick={() => startTransition(() => esci())}
-                    className={`flex cursor-default items-center gap-2 rounded-md px-2 outline-none select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground ${isMobile ? "h-11" : "h-8"}`}
-                  >
-                    <LogOut className="size-4" />
+                <Menu.Popup className={FINESTRA}>
+                  <Menu.Item onClick={() => startTransition(() => esci())} className={VOCE}>
+                    <LogOut />
                     Esci
                   </Menu.Item>
                 </Menu.Popup>
