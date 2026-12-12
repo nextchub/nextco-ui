@@ -20,7 +20,7 @@ export function MenuVoci({ voci, attiva }: { voci: VoceMenu[]; attiva: string | 
     <>
       {/* Invio = prima voce trovata */}
       <CercaMenu cerca={cerca} setCerca={setCerca} onInvio={() => elenco.current?.querySelector("a")?.click()} />
-      {mostrate.length === 0 && <p className="px-2 text-sm text-muted-foreground">Nessuna voce</p>}
+      {mostrate.length === 0 && <p className="px-2.5 text-sm text-muted-foreground">Nessuna voce</p>}
       <SidebarMenu ref={elenco} className="gap-1">
         {mostrate.map(({ id, nome, icona: Icona, href }) => (
           <SidebarMenuItem key={id}>

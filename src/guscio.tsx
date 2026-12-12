@@ -26,7 +26,7 @@ function LogoMenu() {
   const { state, isMobile } = useSidebar();
   const stretto = state === "collapsed" && !isMobile;
   return (
-    <motion.div initial={false} animate={stretto ? { x: -8, scale: 0.875 } : { x: 0, scale: 1 }} transition={useMolla()} style={{ originX: 0 }}>
+    <motion.div initial={false} animate={stretto ? { x: -6, scale: 0.875 } : { x: 0, scale: 1 }} transition={useMolla()} style={{ originX: 0 }}>
       <LogoNextCo lato={32} />
     </motion.div>
   );
@@ -39,7 +39,7 @@ export function Guscio({ titolo, sottotitolo, menu, barra, piede, apertoIniziale
     <TooltipProvider>
       <SidebarProvider defaultOpen={apertoIniziale}>
         <Sidebar collapsible="icon">
-          <SidebarHeader className="px-2.5 pt-2.5">
+          <SidebarHeader className="px-2 pt-2">
             <SidebarMenu>
               <SidebarMenuItem>
                 <SidebarMenuButton size="lg" render={<div />} className="h-13 rounded-sm p-2.5">
@@ -52,14 +52,14 @@ export function Guscio({ titolo, sottotitolo, menu, barra, piede, apertoIniziale
               </SidebarMenuItem>
             </SidebarMenu>
           </SidebarHeader>
-          <SidebarSeparator className="mx-2.5 my-1 data-horizontal:w-auto" />
+          <SidebarSeparator className="mx-2 my-1 data-horizontal:w-auto" />
           <SidebarContent>
-            <SidebarGroup className="px-2.5 py-0">{menu}</SidebarGroup>
+            <SidebarGroup className="px-2 py-0">{menu}</SidebarGroup>
           </SidebarContent>
           {piede && (
             <>
-              <SidebarSeparator className="mx-2.5 data-horizontal:w-auto" />
-              <SidebarFooter className="p-2.5">{piede}</SidebarFooter>
+              <SidebarSeparator className="mx-2 data-horizontal:w-auto" />
+              <SidebarFooter className="p-2">{piede}</SidebarFooter>
             </>
           )}
           <SidebarRail />
