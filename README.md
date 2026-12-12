@@ -5,7 +5,7 @@ Componenti in Base UI (shadcn stile `base-nova`). Si distribuisce il codice sorg
 
 ## Installazione in un progetto Next.js
 
-1. `npm install github:nextchub/nextco-ui#v2.0.0` (sempre un tag preciso: si cambia tag per aggiornare).
+1. `npm install github:nextchub/nextco-ui#v3.0.0` (sempre un tag preciso: si cambia tag per aggiornare).
 2. `next.config.ts`: `transpilePackages: ["nextco-ui"]`.
 3. `src/app/globals.css`, in cima:
    ```css
@@ -22,9 +22,9 @@ Componenti in Base UI (shadcn stile `base-nova`). Si distribuisce il codice sorg
 ## Uso
 
 ```tsx
-import { Guscio, MenuVoci, LogoNextCo, type VoceMenu } from "nextco-ui";
+import { Guscio, MenuVoci, type VoceMenu } from "nextco-ui";
 
-<Guscio titolo="Nome app" sottotitolo="…" apertoIniziale={cookie !== "false"}
+<Guscio icona={<IconaProgetto />} titolo="Nome app" sottotitolo="…" apertoIniziale={cookie !== "false"}
   menu={<MenuVoci voci={voci} attiva={idAttiva} />} extra={<>…icone…</>} barra={<>…bottoni…</>}
   utente={{ nome: "Mario Rossi", ruolo: "Titolare", esci }}>
   {contenuto}
@@ -32,13 +32,40 @@ import { Guscio, MenuVoci, LogoNextCo, type VoceMenu } from "nextco-ui";
 ```
 
 - `apertoIniziale`: valore del cookie `sidebar_state` (menù aperto o stretto alle icone).
+- `icona`: ogni progetto ha la sua (32 px), la stessa dell'app e della scheda del browser. Il logo NextCo sta solo nella pagina di accesso.
 - Barra in alto tutta a sinistra: menù | tema, `extra` (altre icone) | `barra` (bottoni della pagina). A destra niente: nell'app installata
   ci sono i tasti della finestra e, quando cambia il tema, per qualche secondo l'indirizzo del sito (lo mostra Chrome, non si può togliere).
-- `utente`: obbligatorio, riquadro in fondo al menù. `esci` = azione di uscita; senza, il riquadro non ha il menù ⋮.
-- `MenuVoci` ha già la ricerca in cima (casella "Cerca": filtra le voci, Invio apre la prima, Esc cancella).
+- `utente`: obbligatorio, riquadro in fondo al menù; apre Profilo, Impostazioni ed Esci (`esci` = azione di uscita; senza, la voce non c'è).
+- Ogni progetto ha `/impostazioni`, `/impostazioni/profilo` e `/impostazioni/tema` (vedi sotto). Se le pagine non partono dalla radice: `base="/vetrina"`.
+- `MenuVoci` aggiunge da sé Impostazioni in fondo, dopo una linea, e ha già la ricerca in cima (casella "Cerca": filtra le voci, Invio apre la prima, Esc cancella).
 - Alt+\ o Ctrl+\ apre e chiude il menù; l'apertura usa `motion` (va installato nel progetto).
 - Da 768 px in su il contenuto scorre dentro il suo pannello, non nella finestra.
-- Esporta anche i pezzi del menù (`SidebarMenu`, `SidebarMenuButton`, `useSidebar`…), `CambiaTema`, `prossimoTema`, `TEMI`, `COLORI_BARRA`.
+- Esporta anche i pezzi del menù (`SidebarMenu`, `SidebarMenuButton`, `useSidebar`…), `CambiaTema`, `TEMI`, `COLORI_BARRA`.
+
+### Percorso
+
+Sopra il titolo di ogni pagina, tranne quella principale. L'ultimo pezzo è la pagina in cui si è; Impostazioni, Profilo e Tema ce l'hanno già.
+
+```tsx
+<Percorso pezzi={[{ nome: "Ristorante", href: "/ristorante", icona: Utensils }, { nome: "Gift card" }]} className="mb-4" />
+```
+
+### Mentre arrivano i dati
+
+`GuscioAttesa` (stesse proprietà di `Guscio`, senza `apertoIniziale`) come `fallback` di `<Suspense>`: menù e barra si vedono subito, col menù aperto o chiuso come l'ha lasciato la persona. Dentro vanno i posti vuoti della pagina. Quando arrivano i dati si passa dagli uni agli altri con una dissolvenza (serve React 19.3).
+
+### Impostazioni, Profilo e Tema
+
+Le crea il progetto, dentro un `layout.tsx` col suo `Guscio`:
+
+```tsx
+// src/app/impostazioni/page.tsx: elenco delle sottopagine, children = le sezioni del progetto
+<PaginaImpostazioni><Sezione titolo="Notifiche">…</Sezione></PaginaImpostazioni>
+// src/app/impostazioni/profilo/page.tsx: iniziali, nome, ruolo ed Esci, solo da leggere
+<PaginaProfilo utente={utente} />
+// src/app/impostazioni/tema/page.tsx: scelta del tema
+<PaginaTema />
+```
 
 ### Pagina di accesso
 
