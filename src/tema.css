@@ -335,20 +335,29 @@ html [data-collapsible="icon"] :is([data-sidebar="header"], [data-sidebar="foote
   background-color: transparent;
   box-shadow: none;
 }
-/* Riquadro dell'utente in fondo: più scuro e discreto di quello dell'azienda (scelta dell'utente) */
-[data-sidebar="footer"] [data-sidebar="menu-button"] {
+/* Riquadro dell'utente in fondo: più scuro e discreto di quello dell'azienda (scelta dell'utente). Col mouse sopra si schiarisce appena,
+   e solo se apre il menù (:where non pesa: da stretto vince la regola qui sopra) */
+[data-sidebar="footer"] [data-sidebar="menu-button"]:is(*, :hover) {
   background-color: oklch(0 0 0 / 3%);
   box-shadow: 0 0 0 1px oklch(0 0 0 / 7%);
+  color: inherit;
+  transition: background-color 150ms, box-shadow 150ms;
 }
-:is(.dark, .grigio) [data-sidebar="footer"] [data-sidebar="menu-button"] {
+[data-sidebar="footer"] [data-sidebar="menu-button"]:where([aria-haspopup]):is(:hover, [data-popup-open]) {
+  background-color: oklch(0 0 0 / 5%);
+  box-shadow: 0 0 0 1px oklch(0 0 0 / 11%);
+}
+:is(.dark, .grigio) [data-sidebar="footer"] [data-sidebar="menu-button"]:is(*, :hover) {
   background-color: oklch(0 0 0 / 22%);
   box-shadow: 0 0 0 1px oklch(1 0 0 / 6%);
 }
-[data-sidebar="footer"] [data-sidebar="menu-button"]:hover,
+:is(.dark, .grigio) [data-sidebar="footer"] [data-sidebar="menu-button"]:where([aria-haspopup]):is(:hover, [data-popup-open]) {
+  background-color: oklch(1 0 0 / 3%);
+  box-shadow: 0 0 0 1px oklch(1 0 0 / 10%);
+}
 [data-sidebar="header"] [data-sidebar="menu-button"]:hover {
   background-color: var(--sidebar-accent);
 }
-:is(.dark, .grigio) [data-sidebar="footer"] [data-sidebar="menu-button"]:hover,
 :is(.dark, .grigio) [data-sidebar="header"] [data-sidebar="menu-button"]:hover {
   background-color: var(--livello-3);
 }
