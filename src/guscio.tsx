@@ -30,7 +30,7 @@ export function Guscio({ titolo, sottotitolo, menu, barra, piede, apertoIniziale
           <SidebarHeader className="px-3 pt-3 group-data-[collapsible=icon]:px-2">
             <SidebarMenu>
               <SidebarMenuItem>
-                <SidebarMenuButton size="lg" render={<div />} className="h-13 rounded-sm p-2.5 group-data-[collapsible=icon]:h-13! group-data-[collapsible=icon]:p-0!">
+                <SidebarMenuButton size="lg" render={<div />} className="h-13 rounded-sm p-2.5 group-data-[collapsible=icon]:h-13! group-data-[collapsible=icon]:w-8! group-data-[collapsible=icon]:p-0!">
                   <LogoNextCo lato={32} />
                   <div className="grid flex-1 text-left text-sm leading-tight">
                     <span className="truncate font-semibold">{titolo}</span>

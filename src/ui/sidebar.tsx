@@ -97,7 +97,7 @@ function SidebarProvider({
   // Adds a keyboard shortcut to toggle the sidebar.
   React.useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      // nextco-ui: Alt+\ al posto di Ctrl+B
+      // nextco-ui: Alt+\ o Ctrl+\ al posto di Ctrl+B
       if (eScorciatoiaMenu(event)) {
         event.preventDefault()
         toggleSidebar()
@@ -170,7 +170,19 @@ function Sidebar({
     : undefined
   const molla = ridotto
     ? { duration: 0 }
-    : { type: "spring" as const, visualDuration: 0.3, bounce: 0.15 }
+    : { type: "spring" as const, visualDuration: 0.3, bounce: 0 }
+  // Mentre il menù si muove il contenuto tiene la sua larghezza e si adatta una volta sola alla fine:
+  // ridisegnare i grafici a ogni fotogramma farebbe andare l'animazione a scatti
+  const spazio = React.useRef<HTMLDivElement>(null)
+  const contenuto = () =>
+    spazio.current
+      ?.closest('[data-slot="sidebar-wrapper"]')
+      ?.querySelector<HTMLElement>('[data-slot="sidebar-inset"] > div:last-child')
+  const ferma = () => {
+    const el = contenuto()
+    if (el && !el.style.width) el.style.width = `${el.offsetWidth}px`
+  }
+  const libera = () => contenuto()?.style.removeProperty("width")
 
   if (collapsible === "none") {
     return (
@@ -224,10 +236,13 @@ function Sidebar({
     >
       {/* This is what handles the sidebar gap on desktop */}
       <motion.div
+        ref={spazio}
         data-slot="sidebar-gap"
         initial={false}
         animate={larghezza}
         transition={molla}
+        onAnimationStart={ferma}
+        onAnimationComplete={libera}
         className={cn(
           "relative w-(--sidebar-width) bg-transparent",
           !fluido && "transition-[width] duration-200 ease-linear",
@@ -492,7 +507,7 @@ function SidebarMenuItem({ className, ...props }: React.ComponentProps<"li">) {
 }
 
 const sidebarMenuButtonVariants = cva(
-  "peer/menu-button group/menu-button flex w-full items-center gap-2 overflow-hidden rounded-md p-2 text-left text-sm ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-open:hover:bg-sidebar-accent data-open:hover:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:font-medium data-active:text-sidebar-accent-foreground [&_svg]:size-4 [&_svg]:shrink-0 [&>span:last-child]:truncate",
+  "peer/menu-button group/menu-button flex w-full items-center gap-2 overflow-hidden rounded-md p-2 text-left text-sm ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:h-8! group-data-[collapsible=icon]:p-2! hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-open:hover:bg-sidebar-accent data-open:hover:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:font-medium data-active:text-sidebar-accent-foreground [&_svg]:size-4 [&_svg]:shrink-0 [&>span:last-child]:truncate",
   {
     variants: {
       variant: {
