@@ -1,10 +1,11 @@
 "use client";
 
-import { ChevronRight, LogOut } from "lucide-react";
+import { ChevronRight, LogOut, Settings } from "lucide-react";
 import Link from "next/link";
 import { startTransition, type ReactNode } from "react";
 import { useImpostazioni } from "./base";
 import { iniziali } from "./iniziali";
+import { Percorso } from "./percorso";
 import { useTema, VOCI_TEMA } from "./temi";
 import { Button } from "./ui/button";
 import type { Utente } from "./utente";
@@ -20,10 +21,14 @@ export function Sezione({ titolo, descrizione, children }: { titolo: string; des
   );
 }
 
+// Percorso e titolo delle pagine di Impostazioni
 function Pagina({ titolo, children }: { titolo: string; children: ReactNode }) {
+  const { href } = useImpostazioni();
+  const radice = { nome: "Impostazioni", href, icona: Settings };
   return (
     <div className="flex max-w-2xl flex-col gap-4">
-      <h1 className="text-xl font-semibold tracking-tight">{titolo}</h1>
+      <Percorso pezzi={titolo === radice.nome ? [radice] : [radice, { nome: titolo }]} />
+      <h1 className="text-2xl font-semibold">{titolo}</h1>
       {children}
     </div>
   );

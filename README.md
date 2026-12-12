@@ -42,6 +42,18 @@ import { Guscio, MenuVoci, type VoceMenu } from "nextco-ui";
 - Da 768 px in su il contenuto scorre dentro il suo pannello, non nella finestra.
 - Esporta anche i pezzi del menù (`SidebarMenu`, `SidebarMenuButton`, `useSidebar`…), `CambiaTema`, `TEMI`, `COLORI_BARRA`.
 
+### Percorso
+
+Sopra il titolo di ogni pagina, tranne quella principale. L'ultimo pezzo è la pagina in cui si è; Impostazioni, Profilo e Tema ce l'hanno già.
+
+```tsx
+<Percorso pezzi={[{ nome: "Ristorante", href: "/ristorante", icona: Utensils }, { nome: "Gift card" }]} className="mb-4" />
+```
+
+### Mentre arrivano i dati
+
+`GuscioAttesa` (stesse proprietà di `Guscio`, senza `apertoIniziale`) come `fallback` di `<Suspense>`: menù e barra si vedono subito, col menù aperto o chiuso come l'ha lasciato la persona. Dentro vanno i posti vuoti della pagina.
+
 ### Impostazioni, Profilo e Tema
 
 Le crea il progetto, dentro un `layout.tsx` col suo `Guscio`:

@@ -24,7 +24,7 @@ type Props = {
   barra?: ReactNode; // bottoni della pagina nella barra in alto, dopo le icone
   base?: string; // inizio degli indirizzi del progetto, se non è la radice (es. "/vetrina"): lì sotto ci sono /impostazioni e /impostazioni/profilo
   apertoIniziale?: boolean; // menù aperto o stretto alle icone: leggerlo dal cookie "sidebar_state"
-  children: ReactNode;
+  children?: ReactNode;
 };
 
 // Icona del progetto in cima al menù
