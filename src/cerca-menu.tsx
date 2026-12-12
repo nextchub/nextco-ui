@@ -17,7 +17,7 @@ export function CercaMenu({ cerca, setCerca, onInvio }: { cerca: string; setCerc
         <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
         <Input
           ref={casella} placeholder="Cerca" aria-label="Cerca nel menù" value={cerca} tabIndex={stretto ? -1 : undefined}
-          className={`rounded-md pl-8.5 ${isMobile ? "h-11" : "h-9"} ${stretto ? "pr-0" : "pr-8"}`}
+          className={`rounded-md pl-8.5 ${isMobile ? "h-11" : "h-9"} ${stretto ? "pr-0 placeholder:text-transparent" : "pr-8"}`}
           onChange={(e) => setCerca(e.target.value)}
           onKeyDown={(e) => {
             if (e.key === "Escape") setCerca("");
