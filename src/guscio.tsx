@@ -65,7 +65,7 @@ export function Guscio({ titolo, sottotitolo, menu, utente, extra, barra, aperto
         <SidebarInset className="min-w-0">
           {/* Tutto a sinistra (scelta dell'utente): a destra, nell'app installata, ci sono i tasti della finestra e ogni tanto l'indirizzo
               del sito, che Chrome mostra quando cambia il tema. Da md in su l'icona del menù è in asse con quelle del menù stretto */}
-          <header className="barra-app sticky top-0 z-40 flex min-h-12 flex-wrap items-center gap-2 border-b bg-background/50 px-4 py-2 backdrop-blur-md md:pl-[23px]">
+          <header className="barra-app sticky top-0 z-40 flex min-h-12 flex-wrap items-center gap-2 border-b bg-background/50 px-4 py-2 backdrop-blur-md md:flex-nowrap md:pl-[23px]">
             <SidebarTrigger className="-ml-1 md:ml-0" aria-label="Mostra o nascondi il menù" />
             <Separator orientation="vertical" className="mx-1 h-6 w-px data-vertical:self-center" />
             <CambiaTema />
@@ -73,7 +73,7 @@ export function Guscio({ titolo, sottotitolo, menu, utente, extra, barra, aperto
             {barra && (
               <>
                 <Separator orientation="vertical" className="mx-1 h-6 w-px data-vertical:self-center" />
-                <div className="flex flex-1 flex-wrap items-center gap-2">{barra}</div>
+                <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2 md:flex-nowrap">{barra}</div>
               </>
             )}
           </header>
