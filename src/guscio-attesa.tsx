@@ -1,8 +1,9 @@
 "use client";
 
-import { useLayoutEffect, type ComponentProps } from "react";
+import { useLayoutEffect, useSyncExternalStore, ViewTransition, type ComponentProps } from "react";
 import { Guscio } from "./guscio";
 
+const nessuno = () => () => {};
 const SEGNA_MENU = `document.documentElement.toggleAttribute("data-menu-stretto",document.cookie.includes("sidebar_state=false"))`;
 
 // Guscio da mostrare mentre arrivano i dati (fallback di <Suspense>), con dentro i posti vuoti della pagina.
@@ -13,6 +14,9 @@ export function GuscioAttesa(props: Omit<ComponentProps<typeof Guscio>, "apertoI
   useLayoutEffect(() => {
     document.documentElement.toggleAttribute("data-menu-stretto", document.cookie.includes("sidebar_state=false"));
   }, []);
+  // Dissolvenza dai posti vuoti ai dati. Se la pagina arriva dal server il browser sfuma la foto di tutta la pagina;
+  // se l'attesa è disegnata nel browser React sfuma solo questi contenitori, che quindi devono avere un riquadro e uno sfondo.
+  const nelBrowser = useSyncExternalStore(nessuno, () => true, () => false);
   return (
     <>
       <script
@@ -20,8 +24,10 @@ export function GuscioAttesa(props: Omit<ComponentProps<typeof Guscio>, "apertoI
         suppressHydrationWarning
         dangerouslySetInnerHTML={{ __html: SEGNA_MENU }}
       />
-      <div className="contents in-data-menu-stretto:hidden"><Guscio {...props} apertoIniziale /></div>
-      <div className="hidden in-data-menu-stretto:contents"><Guscio {...props} apertoIniziale={false} /></div>
+      <ViewTransition exit="auto" default="none">
+        <div className={`${nelBrowser ? "block bg-background" : "contents"} in-data-menu-stretto:hidden`}><Guscio {...props} apertoIniziale /></div>
+        <div className={`hidden ${nelBrowser ? "bg-background in-data-menu-stretto:block" : "in-data-menu-stretto:contents"}`}><Guscio {...props} apertoIniziale={false} /></div>
+      </ViewTransition>
     </>
   );
 }

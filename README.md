@@ -52,7 +52,7 @@ Sopra il titolo di ogni pagina, tranne quella principale. L'ultimo pezzo è la p
 
 ### Mentre arrivano i dati
 
-`GuscioAttesa` (stesse proprietà di `Guscio`, senza `apertoIniziale`) come `fallback` di `<Suspense>`: menù e barra si vedono subito, col menù aperto o chiuso come l'ha lasciato la persona. Dentro vanno i posti vuoti della pagina.
+`GuscioAttesa` (stesse proprietà di `Guscio`, senza `apertoIniziale`) come `fallback` di `<Suspense>`: menù e barra si vedono subito, col menù aperto o chiuso come l'ha lasciato la persona. Dentro vanno i posti vuoti della pagina. Quando arrivano i dati si passa dagli uni agli altri con una dissolvenza (serve React 19.3).
 
 ### Impostazioni, Profilo e Tema
 

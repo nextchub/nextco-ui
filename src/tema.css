@@ -414,6 +414,14 @@ html ::-webkit-scrollbar-button {
   animation: none;
   mix-blend-mode: normal;
 }
+/* Dissolvenza dai posti vuoti ai dati (guscio-attesa.tsx): di colpo con "meno movimento" */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
 /* Avvisi (Sonner): x dentro l'avviso, a destra e centrata in altezza, senza cerchio, col colore del testo; titolo su una riga con i puntini.
    Fuori da @layer: lo stile di Sonner arriva dopo, a pagina aperta, e va battuto con selettori più precisi */
 [data-sonner-toast] {
