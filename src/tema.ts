@@ -9,3 +9,6 @@ const GIRO: Record<string, SceltaTema> = { light: "dark", dark: "grigio", grigio
 export function prossimoTema(tema: string | undefined): SceltaTema {
   return (tema && GIRO[tema]) || "light";
 }
+
+// Colore della barra del telefono e dei tasti della finestra nell'app installata = --cornice in tema.css
+export const COLORI_BARRA = { light: "#ebebeb", dark: "#050505", grigio: "#0e0d0b" };

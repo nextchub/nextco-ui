@@ -5,7 +5,7 @@ Componenti in Base UI (shadcn stile `base-nova`). Si distribuisce il codice sorg
 
 ## Installazione in un progetto Next.js
 
-1. `npm install github:nextchub/nextco-ui#v1.1.0` (sempre un tag preciso: si cambia tag per aggiornare).
+1. `npm install github:nextchub/nextco-ui#v2.0.0` (sempre un tag preciso: si cambia tag per aggiornare).
 2. `next.config.ts`: `transpilePackages: ["nextco-ui"]`.
 3. `src/app/globals.css`, in cima:
    ```css
@@ -25,16 +25,38 @@ Componenti in Base UI (shadcn stile `base-nova`). Si distribuisce il codice sorg
 import { Guscio, MenuVoci, LogoNextCo, type VoceMenu } from "nextco-ui";
 
 <Guscio titolo="Nome app" sottotitolo="…" apertoIniziale={cookie !== "false"}
-  menu={<MenuVoci voci={voci} attiva={idAttiva} />} barra={<>…bottoni…</>} piede={<>…Esci…</>}>
+  menu={<MenuVoci voci={voci} attiva={idAttiva} />} extra={<>…icone…</>} barra={<>…bottoni…</>}
+  utente={{ nome: "Mario Rossi", ruolo: "Titolare", esci }}>
   {contenuto}
 </Guscio>
 ```
 
 - `apertoIniziale`: valore del cookie `sidebar_state` (menù aperto o stretto alle icone).
+- Barra in alto tutta a sinistra: menù | tema, `extra` (altre icone) | `barra` (bottoni della pagina). A destra niente: nell'app installata
+  ci sono i tasti della finestra e, quando cambia il tema, per qualche secondo l'indirizzo del sito (lo mostra Chrome, non si può togliere).
+- `utente`: obbligatorio, riquadro in fondo al menù. `esci` = azione di uscita; senza, il riquadro non ha il menù ⋮.
 - `MenuVoci` ha già la ricerca in cima (casella "Cerca": filtra le voci, Invio apre la prima, Esc cancella).
 - Alt+\ o Ctrl+\ apre e chiude il menù; l'apertura usa `motion` (va installato nel progetto).
 - Da 768 px in su il contenuto scorre dentro il suo pannello, non nella finestra.
-- Esporta anche i pezzi del menù (`SidebarMenu`, `SidebarMenuButton`, `useSidebar`…), `CambiaTema`, `prossimoTema`, `TEMI`.
+- Esporta anche i pezzi del menù (`SidebarMenu`, `SidebarMenuButton`, `useSidebar`…), `CambiaTema`, `prossimoTema`, `TEMI`, `COLORI_BARRA`.
+
+### Pagina di accesso
+
+```tsx
+import { CampoPassword, PaginaAccesso } from "nextco-ui";
+
+<PaginaAccesso descrizione="Inserisci email e password del tuo account." foto={[foto1, foto2]}>
+  <form>…i campi del progetto…</form>
+</PaginaAccesso>
+```
+
+- `foto`: immagini importate dal progetto (`import foto1 from "./foto-1.webp"`), consigliate 2000 px; senza, resta solo il modulo.
+  In `next.config.ts` serve `images: { qualities: [75, 90] }`.
+
+### App installabile sul computer
+
+Nel `src/app/manifest.ts` del progetto: `display: "standalone"` e `display_override: ["window-controls-overlay"]` (tasti della finestra
+dentro la nostra barra). Manifest e icone devono essere raggiungibili senza login.
 
 ## Versioni
 
