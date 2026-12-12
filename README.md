@@ -31,6 +31,7 @@ import { Guscio, MenuVoci, LogoNextCo, type VoceMenu } from "nextco-ui";
 ```
 
 - `apertoIniziale`: valore del cookie `sidebar_state` (menù aperto o stretto alle icone).
+- `MenuVoci` ha già la ricerca in cima (casella "Cerca": filtra le voci, Invio apre la prima, Esc cancella).
 - Alt+\ o Ctrl+\ apre e chiude il menù; l'apertura usa `motion` (va installato nel progetto).
 - Da 768 px in su il contenuto scorre dentro il suo pannello, non nella finestra.
 - Esporta anche i pezzi del menù (`SidebarMenu`, `SidebarMenuButton`, `useSidebar`…), `CambiaTema`, `prossimoTema`, `TEMI`.

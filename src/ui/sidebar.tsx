@@ -31,7 +31,7 @@ const SIDEBAR_COOKIE_NAME = "sidebar_state"
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7
 const SIDEBAR_WIDTH = "16rem"
 const SIDEBAR_WIDTH_MOBILE = "18rem"
-// nextco-ui: logo (28px) con i suoi margini (6 + 6 px per lato) e il bordo: aprendo e chiudendo non si sposta niente
+// nextco-ui: icona (16px) con i suoi margini (10 + 8 px per lato) e il bordo: aprendo e chiudendo le icone restano ferme
 const SIDEBAR_WIDTH_ICON = "3.3125rem"
 
 type SidebarContextProps = {
@@ -53,6 +53,13 @@ function useSidebar() {
   }
 
   return context
+}
+
+// nextco-ui: movimento del menù, uguale per tutto ciò che si muove con lui (anche il logo)
+function useMolla() {
+  return useReducedMotion()
+    ? { duration: 0 }
+    : { type: "spring" as const, visualDuration: 0.3, bounce: 0 }
 }
 
 function SidebarProvider({
@@ -164,14 +171,12 @@ function Sidebar({
 }) {
   const { isMobile, state, openMobile, setOpenMobile } = useSidebar()
   // nextco-ui: menù stretto alle icone che si apre e chiude "a molla" con Motion (al posto della transizione CSS)
-  const ridotto = useReducedMotion()
   const fluido = collapsible === "icon" && variant === "sidebar"
   const larghezza = fluido
     ? { width: state === "collapsed" ? SIDEBAR_WIDTH_ICON : SIDEBAR_WIDTH }
     : undefined
-  const molla = ridotto
-    ? { duration: 0 }
-    : { type: "spring" as const, visualDuration: 0.3, bounce: 0 }
+  const molla = useMolla()
+  const foglio = React.useRef<HTMLDivElement>(null)
 
   if (collapsible === "none") {
     return (
@@ -192,6 +197,8 @@ function Sidebar({
     return (
       <Sheet open={openMobile} onOpenChange={setOpenMobile} {...props}>
         <SheetContent
+          ref={foglio}
+          initialFocus={foglio} // nextco-ui: non sulla casella "Cerca", aprirebbe la tastiera del telefono
           dir={dir}
           data-sidebar="sidebar"
           data-slot="sidebar"
@@ -493,7 +500,7 @@ function SidebarMenuItem({ className, ...props }: React.ComponentProps<"li">) {
 }
 
 const sidebarMenuButtonVariants = cva(
-  "peer/menu-button group/menu-button flex w-full items-center gap-2 overflow-hidden rounded-md px-3 py-2 text-left text-sm ring-sidebar-ring outline-hidden group-has-data-[sidebar=menu-action]/menu-item:pr-8 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-open:hover:bg-sidebar-accent data-open:hover:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:font-medium data-active:text-sidebar-accent-foreground [&_svg]:size-4 [&_svg]:shrink-0 [&>span:last-child]:truncate [&>span:last-child]:transition-opacity [&>span:last-child]:duration-200 group-data-[collapsible=icon]:[&>span:last-child]:opacity-0",
+  "peer/menu-button group/menu-button flex w-full items-center gap-2 overflow-hidden rounded-md p-2 text-left text-sm ring-sidebar-ring outline-hidden group-has-data-[sidebar=menu-action]/menu-item:pr-8 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-open:hover:bg-sidebar-accent data-open:hover:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:font-medium data-active:text-sidebar-accent-foreground [&_svg]:size-4 [&_svg]:shrink-0 [&>span:last-child]:truncate [&>span:last-child]:transition-opacity [&>span:last-child]:duration-200 group-data-[collapsible=icon]:[&>span:last-child]:opacity-0",
   {
     variants: {
       variant: {
@@ -737,5 +744,6 @@ export {
   SidebarRail,
   SidebarSeparator,
   SidebarTrigger,
+  useMolla,
   useSidebar,
 }
