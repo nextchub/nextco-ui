@@ -330,6 +330,11 @@ html:not(.dark, .grigio) .rounded-lg.border.bg-livello-2 {
   background-color: var(--sidebar-accent);
   box-shadow: 0 0 0 1px oklch(0 0 0 / 60%), inset 0 0 0 1px oklch(1 0 0 / 6%), inset 0 1px 0 oklch(1 0 0 / 5%);
 }
+/* Menù stretto alle icone: il logo resta senza riquadro, ma alto uguale, così le voci sotto non si spostano (scelta dell'utente) */
+html [data-collapsible="icon"] [data-sidebar="header"] [data-sidebar="menu-button"] {
+  background-color: transparent;
+  box-shadow: none;
+}
 /* Riquadro dell'utente in fondo: più scuro e discreto di quello dell'azienda (scelta dell'utente) */
 [data-sidebar="footer"] [data-sidebar="menu-button"] {
   background-color: oklch(0 0 0 / 3%);
