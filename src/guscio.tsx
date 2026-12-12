@@ -10,7 +10,7 @@ import {
   Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton,
   SidebarMenuItem, SidebarProvider, SidebarRail, SidebarSeparator, SidebarTrigger, useRestringi,
 } from "./ui/sidebar";
-import { TooltipProvider } from "./ui/tooltip";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./ui/tooltip";
 import type { Utente } from "./utente";
 import { UtenteMenu } from "./utente-menu";
 
@@ -67,7 +67,13 @@ export function Guscio({ icona, titolo, sottotitolo, menu, utente, extra, barra,
           {/* Tutto a sinistra (scelta dell'utente): a destra, nell'app installata, ci sono i tasti della finestra e ogni tanto l'indirizzo
               del sito, che Chrome mostra quando cambia il tema. Da md in su l'icona del menù è in asse con quelle del menù stretto */}
           <header className="barra-app sticky top-0 z-40 flex min-h-12 flex-wrap items-center gap-2 border-b bg-background/50 px-4 py-2 backdrop-blur-md md:flex-nowrap md:pl-[23px]">
-            <SidebarTrigger className="-ml-1 md:ml-0" aria-label="Mostra o nascondi il menù" />
+            <Tooltip>
+              <TooltipTrigger render={<SidebarTrigger className="-ml-1 md:ml-0" aria-label="Mostra o nascondi il menù" aria-keyshortcuts="Alt+\" />} />
+              <TooltipContent side="bottom" align="start">
+                Menù
+                <kbd data-slot="kbd" className="bg-background/20 px-1.5 py-0.5 font-sans">Alt + \</kbd>
+              </TooltipContent>
+            </Tooltip>
             <Separator orientation="vertical" className="mx-1 h-6 w-px data-vertical:self-center" />
             <CambiaTema />
             {extra}
