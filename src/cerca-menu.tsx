@@ -12,7 +12,7 @@ export function CercaMenu({ cerca, setCerca, onInvio }: { cerca: string; setCerc
   const { state, isMobile, setOpen } = useSidebar();
   const stretto = state === "collapsed" && !isMobile;
   return (
-    <div className="sticky top-0 z-10 bg-sidebar pt-1 pb-3">
+    <div className="sticky top-0 z-10 mb-1 bg-sidebar pt-1 pb-2">
       <div className="relative">
         <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
         <Input
