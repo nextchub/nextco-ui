@@ -5,7 +5,7 @@ Componenti in Base UI (shadcn stile `base-nova`). Si distribuisce il codice sorg
 
 ## Installazione in un progetto Next.js
 
-1. `npm install github:nextchub/nextco-ui#v1.0.0` (sempre un tag preciso: si cambia tag per aggiornare).
+1. `npm install github:nextchub/nextco-ui#v1.1.0` (sempre un tag preciso: si cambia tag per aggiornare).
 2. `next.config.ts`: `transpilePackages: ["nextco-ui"]`.
 3. `src/app/globals.css`, in cima:
    ```css
@@ -31,6 +31,8 @@ import { Guscio, MenuVoci, LogoNextCo, type VoceMenu } from "nextco-ui";
 ```
 
 - `apertoIniziale`: valore del cookie `sidebar_state` (menù aperto o stretto alle icone).
+- `MenuVoci` ha già la ricerca in cima (casella "Cerca": filtra le voci, Invio apre la prima, Esc cancella).
+- Alt+\ o Ctrl+\ apre e chiude il menù; l'apertura usa `motion` (va installato nel progetto).
 - Da 768 px in su il contenuto scorre dentro il suo pannello, non nella finestra.
 - Esporta anche i pezzi del menù (`SidebarMenu`, `SidebarMenuButton`, `useSidebar`…), `CambiaTema`, `prossimoTema`, `TEMI`.
 

@@ -24,13 +24,15 @@ import {
   TooltipTrigger,
 } from "./tooltip"
 import { PanelLeftIcon } from "lucide-react"
+import { motion, useReducedMotion, type HTMLMotionProps } from "motion/react"
+import { eScorciatoiaMenu } from "../scorciatoia"
 
 const SIDEBAR_COOKIE_NAME = "sidebar_state"
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7
 const SIDEBAR_WIDTH = "16rem"
 const SIDEBAR_WIDTH_MOBILE = "18rem"
-const SIDEBAR_WIDTH_ICON = "3rem"
-const SIDEBAR_KEYBOARD_SHORTCUT = "b"
+// nextco-ui: icona (16px) con i suoi margini (8 + 10 px per lato) e il bordo: voci quadrate 36x36 e icone ferme aprendo e chiudendo
+const SIDEBAR_WIDTH_ICON = "3.3125rem"
 
 type SidebarContextProps = {
   state: "expanded" | "collapsed"
@@ -51,6 +53,13 @@ function useSidebar() {
   }
 
   return context
+}
+
+// nextco-ui: movimento del menù, uguale per tutto ciò che si muove con lui (anche il logo)
+function useMolla() {
+  return useReducedMotion()
+    ? { duration: 0 }
+    : { type: "spring" as const, visualDuration: 0.3, bounce: 0 }
 }
 
 function SidebarProvider({
@@ -96,10 +105,8 @@ function SidebarProvider({
   // Adds a keyboard shortcut to toggle the sidebar.
   React.useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (
-        event.key === SIDEBAR_KEYBOARD_SHORTCUT &&
-        (event.metaKey || event.ctrlKey)
-      ) {
+      // nextco-ui: Alt+\ o Ctrl+\ al posto di Ctrl+B
+      if (eScorciatoiaMenu(event)) {
         event.preventDefault()
         toggleSidebar()
       }
@@ -163,6 +170,13 @@ function Sidebar({
   collapsible?: "offcanvas" | "icon" | "none"
 }) {
   const { isMobile, state, openMobile, setOpenMobile } = useSidebar()
+  // nextco-ui: menù stretto alle icone che si apre e chiude "a molla" con Motion (al posto della transizione CSS)
+  const fluido = collapsible === "icon" && variant === "sidebar"
+  const larghezza = fluido
+    ? { width: state === "collapsed" ? SIDEBAR_WIDTH_ICON : SIDEBAR_WIDTH }
+    : undefined
+  const molla = useMolla()
+  const foglio = React.useRef<HTMLDivElement>(null)
 
   if (collapsible === "none") {
     return (
@@ -183,6 +197,8 @@ function Sidebar({
     return (
       <Sheet open={openMobile} onOpenChange={setOpenMobile} {...props}>
         <SheetContent
+          ref={foglio}
+          initialFocus={foglio} // nextco-ui: non sulla casella "Cerca", aprirebbe la tastiera del telefono
           dir={dir}
           data-sidebar="sidebar"
           data-slot="sidebar"
@@ -215,10 +231,14 @@ function Sidebar({
       data-slot="sidebar"
     >
       {/* This is what handles the sidebar gap on desktop */}
-      <div
+      <motion.div
         data-slot="sidebar-gap"
+        initial={false}
+        animate={larghezza}
+        transition={molla}
         className={cn(
-          "relative w-(--sidebar-width) bg-transparent transition-[width] duration-200 ease-linear",
+          "relative w-(--sidebar-width) bg-transparent",
+          !fluido && "transition-[width] duration-200 ease-linear",
           "group-data-[collapsible=offcanvas]:w-0",
           "group-data-[side=right]:rotate-180",
           variant === "floating" || variant === "inset"
@@ -226,18 +246,23 @@ function Sidebar({
             : "group-data-[collapsible=icon]:w-(--sidebar-width-icon)"
         )}
       />
-      <div
+      <motion.div
         data-slot="sidebar-container"
         data-side={side}
+        initial={false}
+        animate={larghezza}
+        transition={molla}
         className={cn(
-          "fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) transition-[left,right,width] duration-200 ease-linear data-[side=left]:left-0 data-[side=left]:group-data-[collapsible=offcanvas]:left-[calc(var(--sidebar-width)*-1)] data-[side=right]:right-0 data-[side=right]:group-data-[collapsible=offcanvas]:right-[calc(var(--sidebar-width)*-1)] md:flex",
+          !fluido && "transition-[left,right,width] duration-200 ease-linear",
+          "fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) data-[side=left]:left-0 data-[side=left]:group-data-[collapsible=offcanvas]:left-[calc(var(--sidebar-width)*-1)] data-[side=right]:right-0 data-[side=right]:group-data-[collapsible=offcanvas]:right-[calc(var(--sidebar-width)*-1)] md:flex",
           // Adjust the padding for floating and inset variants.
           variant === "floating" || variant === "inset"
             ? "p-2 group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+(--spacing(4))+2px)]"
             : "group-data-[collapsible=icon]:w-(--sidebar-width-icon) group-data-[side=left]:border-r group-data-[side=right]:border-l",
           className
         )}
-        {...props}
+        // onDrag/onAnimationStart di Motion hanno altri tipi: qui nessuno li passa
+        {...(props as HTMLMotionProps<"div">)}
       >
         <div
           data-sidebar="sidebar"
@@ -246,7 +271,7 @@ function Sidebar({
         >
           {children}
         </div>
-      </div>
+      </motion.div>
     </div>
   )
 }
@@ -475,7 +500,7 @@ function SidebarMenuItem({ className, ...props }: React.ComponentProps<"li">) {
 }
 
 const sidebarMenuButtonVariants = cva(
-  "peer/menu-button group/menu-button flex w-full items-center gap-2 overflow-hidden rounded-md p-2 text-left text-sm ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-open:hover:bg-sidebar-accent data-open:hover:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:font-medium data-active:text-sidebar-accent-foreground [&_svg]:size-4 [&_svg]:shrink-0 [&>span:last-child]:truncate",
+  "peer/menu-button group/menu-button flex w-full items-center gap-2 overflow-hidden rounded-md px-2.5 py-2 text-left text-sm ring-sidebar-ring outline-hidden group-has-data-[sidebar=menu-action]/menu-item:pr-8 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-open:hover:bg-sidebar-accent data-open:hover:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:font-medium data-active:text-sidebar-accent-foreground [&_svg]:size-4 [&_svg]:shrink-0 [&>span:last-child]:truncate [&>span:last-child]:transition-opacity [&>span:last-child]:duration-200 group-data-[collapsible=icon]:[&>span:last-child]:opacity-0",
   {
     variants: {
       variant: {
@@ -484,9 +509,9 @@ const sidebarMenuButtonVariants = cva(
           "bg-background shadow-[0_0_0_1px_var(--sidebar-border)] hover:bg-sidebar-accent hover:text-sidebar-accent-foreground hover:shadow-[0_0_0_1px_var(--sidebar-accent)]",
       },
       size: {
-        default: "h-8 text-sm",
+        default: "h-9 text-sm",
         sm: "h-7 text-xs",
-        lg: "h-12 text-sm group-data-[collapsible=icon]:p-0!",
+        lg: "h-12 text-sm",
       },
     },
     defaultVariants: {
@@ -719,5 +744,6 @@ export {
   SidebarRail,
   SidebarSeparator,
   SidebarTrigger,
+  useMolla,
   useSidebar,
 }

@@ -1,12 +1,13 @@
 "use client";
 
+import { motion } from "motion/react";
 import type { ReactNode } from "react";
 import { CambiaTema } from "./cambia-tema";
 import { LogoNextCo } from "./logo";
 import { Separator } from "./ui/separator";
 import {
   Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton,
-  SidebarMenuItem, SidebarProvider, SidebarRail, SidebarSeparator, SidebarTrigger,
+  SidebarMenuItem, SidebarProvider, SidebarRail, SidebarSeparator, SidebarTrigger, useMolla, useSidebar,
 } from "./ui/sidebar";
 import { TooltipProvider } from "./ui/tooltip";
 
@@ -20,6 +21,17 @@ type Props = {
   children: ReactNode;
 };
 
+// Logo in cima al menù: 32px da aperto; da stretto rimpicciolisce a 28px e si centra sopra le icone (scelta dell'utente)
+function LogoMenu() {
+  const { state, isMobile } = useSidebar();
+  const stretto = state === "collapsed" && !isMobile;
+  return (
+    <motion.div initial={false} animate={stretto ? { x: -6, scale: 0.875 } : { x: 0, scale: 1 }} transition={useMolla()} style={{ originX: 0 }}>
+      <LogoNextCo lato={32} />
+    </motion.div>
+  );
+}
+
 // Guscio delle pagine NextCo: menù laterale (aperto, stretto alle icone, a scomparsa sul telefono) e barra in alto.
 // Da 768 px in su il contenuto scorre nel suo pannello (tema.css), non nella finestra.
 export function Guscio({ titolo, sottotitolo, menu, barra, piede, apertoIniziale = true, children }: Props) {
@@ -27,12 +39,12 @@ export function Guscio({ titolo, sottotitolo, menu, barra, piede, apertoIniziale
     <TooltipProvider>
       <SidebarProvider defaultOpen={apertoIniziale}>
         <Sidebar collapsible="icon">
-          <SidebarHeader className="px-3 pt-3 group-data-[collapsible=icon]:px-2">
+          <SidebarHeader className="px-2 pt-2">
             <SidebarMenu>
               <SidebarMenuItem>
-                <SidebarMenuButton size="lg" render={<div />} className="h-13 rounded-sm p-2.5 group-data-[collapsible=icon]:p-0!">
-                  <LogoNextCo lato={32} />
-                  <div className="grid flex-1 text-left text-sm leading-tight">
+                <SidebarMenuButton size="lg" render={<div />} className="h-13 rounded-sm p-2.5">
+                  <LogoMenu />
+                  <div className="grid min-w-0 flex-1 text-left text-sm leading-tight transition-opacity duration-200 group-data-[collapsible=icon]:opacity-0">
                     <span className="truncate font-semibold">{titolo}</span>
                     {sottotitolo && <span className="truncate text-xs text-muted-foreground">{sottotitolo}</span>}
                   </div>
@@ -40,14 +52,14 @@ export function Guscio({ titolo, sottotitolo, menu, barra, piede, apertoIniziale
               </SidebarMenuItem>
             </SidebarMenu>
           </SidebarHeader>
-          <SidebarSeparator className="mx-3 my-1 data-horizontal:w-auto group-data-[collapsible=icon]:mx-2" />
+          <SidebarSeparator className="mx-2 my-1 data-horizontal:w-auto" />
           <SidebarContent>
-            <SidebarGroup className="px-3 pt-1 group-data-[collapsible=icon]:px-2 group-data-[collapsible=icon]:pt-2">{menu}</SidebarGroup>
+            <SidebarGroup className="px-2 py-0">{menu}</SidebarGroup>
           </SidebarContent>
           {piede && (
             <>
-              <SidebarSeparator className="mx-3 data-horizontal:w-auto group-data-[collapsible=icon]:mx-2" />
-              <SidebarFooter className="p-3 group-data-[collapsible=icon]:px-2">{piede}</SidebarFooter>
+              <SidebarSeparator className="mx-2 data-horizontal:w-auto" />
+              <SidebarFooter className="p-2">{piede}</SidebarFooter>
             </>
           )}
           <SidebarRail />
