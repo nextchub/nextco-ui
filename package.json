@@ -1,11 +1,13 @@
 {
   "name": "nextco-ui",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "Aspetto comune dei progetti NextCo: tema, logo, menù laterale e barra in alto",
+  "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "files": [
     "src",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "exports": {
     ".": "./src/index.ts",
