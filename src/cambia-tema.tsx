@@ -8,7 +8,7 @@ import { FINESTRA, VOCE } from "./ui/menu";
 
 // Bottone del tema: apre una finestrella con tutti i temi (scelta dell'utente)
 export function CambiaTema() {
-  const { attuale, setTheme } = useTema();
+  const { attuale, cambia } = useTema();
   const etichetta = `Tema: ${attuale.nome}. Cambia`;
   return (
     <Menu.Root>
@@ -18,7 +18,7 @@ export function CambiaTema() {
       <Menu.Portal>
         <Menu.Positioner align="start" sideOffset={6} className="isolate z-50">
           <Menu.Popup className={FINESTRA}>
-            <Menu.RadioGroup value={attuale.id} onValueChange={setTheme}>
+            <Menu.RadioGroup value={attuale.id} onValueChange={(id, { event }) => cambia(id, event)}>
               {VOCI_TEMA.map(({ id, nome, Icona }) => (
                 <Menu.RadioItem key={id} value={id} closeOnClick className={VOCE}>
                   <Icona />

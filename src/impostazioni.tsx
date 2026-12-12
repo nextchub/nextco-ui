@@ -57,7 +57,7 @@ export function PaginaImpostazioni({ children }: { children?: ReactNode }) {
 }
 
 export function PaginaTema() {
-  const { attuale, setTheme } = useTema();
+  const { attuale, cambia } = useTema();
   return (
     <Pagina titolo="Tema">
       <Sezione titolo="Aspetto" descrizione="Vale per questo dispositivo. Automatico segue l'impostazione del telefono o del computer.">
@@ -65,7 +65,7 @@ export function PaginaTema() {
           {VOCI_TEMA.map(({ id, nome, Icona }) => (
             <Button
               key={id} variant={id === attuale.id ? "default" : "outline"} aria-pressed={id === attuale.id}
-              className="h-9 max-md:h-11" onClick={() => setTheme(id)}
+              className="h-9 max-md:h-11" onClick={(e) => cambia(id, e.nativeEvent)}
             >
               <Icona />
               {nome}
