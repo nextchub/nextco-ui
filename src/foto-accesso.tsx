@@ -9,7 +9,7 @@ const OGNI_MS = 7_000;
 // Foto del login (le dà il progetto): una a caso a ogni apertura, poi cambia ogni 7 secondi con una dissolvenza; le frecce in basso
 // sfogliano a mano (e il conto dei 7 secondi riparte). Sotto resta sempre una foto piena ("base") finché la nuova
 // non ha finito di comparire: così anche cliccando veloce non si vede mai lo sfondo. Restano montate le foto già caricate
-// (e quelle vicine, in anticipo, invisibili); caricamento "lazy" (predefinito): sul telefono il riquadro è nascosto e non si scaricano.
+// (e quelle vicine, in anticipo, invisibili).
 type Stato = { ora: number; base: number; caricate: number[] } | null;
 
 const vicine = (i: number, quante: number) => [i, (i + 1) % quante, (i - 1 + quante) % quante];
@@ -25,11 +25,21 @@ export function FotoAccesso({ foto }: { foto: StaticImageData[] }) {
       return { ...s, ora, caricate: unisci(s.caricate, vicine(ora, quante)) };
     });
 
-  // la scelta a caso si fa solo nel browser (sul server la pagina è sempre la stessa)
+  // la scelta a caso si fa solo nel browser (sul server la pagina è sempre la stessa) e solo da lg (1024 px) in su,
+  // dove il riquadro si vede: così sul telefono le foto non si scaricano
   useEffect(() => {
-    const ora = Math.floor(Math.random() * quante);
-    const avvio = setTimeout(() => setStato({ ora, base: ora, caricate: unisci([], vicine(ora, quante)) }), 0);
-    return () => clearTimeout(avvio);
+    const largo = window.matchMedia("(min-width: 64rem)");
+    const avvia = () => {
+      if (!largo.matches) return;
+      const ora = Math.floor(Math.random() * quante);
+      setStato((s) => s ?? { ora, base: ora, caricate: unisci([], vicine(ora, quante)) });
+    };
+    const avvio = setTimeout(avvia, 0);
+    largo.addEventListener("change", avvia);
+    return () => {
+      clearTimeout(avvio);
+      largo.removeEventListener("change", avvia);
+    };
   }, [quante]);
 
   // a ogni cambio (da solo o con le frecce) riparte il conto dei 7 secondi
