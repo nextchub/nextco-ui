@@ -42,6 +42,7 @@ type SidebarContextProps = {
   setOpenMobile: (open: boolean) => void
   isMobile: boolean
   toggleSidebar: () => void
+  ripresa: number
 }
 
 const SidebarContext = React.createContext<SidebarContextProps | null>(null)
@@ -92,15 +93,16 @@ function SidebarProvider({
 
   // This is the internal state of the sidebar.
   // We use openProp and setOpenProp for control from outside the component.
-  const [_open, _setOpen] = React.useState(defaultOpen)
-  const open = openProp ?? _open
+  // nextco-ui: ripresa = quante volte il menù è stato corretto senza animazione (vedi sotto)
+  const [{ aperto, ripresa }, setStato] = React.useState({ aperto: defaultOpen, ripresa: 0 })
+  const open = openProp ?? aperto
   const setOpen = React.useCallback(
     (value: boolean | ((value: boolean) => boolean)) => {
       const openState = typeof value === "function" ? value(open) : value
       if (setOpenProp) {
         setOpenProp(openState)
       } else {
-        _setOpen(openState)
+        setStato((s) => ({ ...s, aperto: openState }))
       }
 
       // This sets the cookie to keep the sidebar state.
@@ -109,10 +111,13 @@ function SidebarProvider({
     [setOpenProp, open]
   )
 
-  // nextco-ui: Next tiene da parte le pagine già viste; quando una ricompare, il menù riprende l'ultima scelta (cookie)
-  React.useEffect(() => {
+  // nextco-ui: Next tiene da parte le pagine già viste, col menù com'era allora. Quando una ricompare il menù riprende
+  // l'ultima scelta (cookie) prima che si veda: ripresa lo ridisegna da capo, così non parte l'animazione
+  React.useLayoutEffect(() => {
     const scelta = document.cookie.match(/(?:^|; )sidebar_state=(true|false)/)?.[1]
-    if (scelta) _setOpen(scelta === "true")
+    if (!scelta) return
+    const aperto = scelta === "true"
+    setStato((s) => (s.aperto === aperto ? s : { aperto, ripresa: s.ripresa + 1 }))
   }, [])
 
   // Helper to toggle the sidebar.
@@ -147,8 +152,9 @@ function SidebarProvider({
       openMobile,
       setOpenMobile,
       toggleSidebar,
+      ripresa,
     }),
-    [state, open, setOpen, isMobile, openMobile, setOpenMobile, toggleSidebar]
+    [state, open, setOpen, isMobile, openMobile, setOpenMobile, toggleSidebar, ripresa]
   )
 
   return (
@@ -187,7 +193,7 @@ function Sidebar({
   variant?: "sidebar" | "floating" | "inset"
   collapsible?: "offcanvas" | "icon" | "none"
 }) {
-  const { isMobile, state, openMobile, setOpenMobile } = useSidebar()
+  const { isMobile, state, openMobile, setOpenMobile, ripresa } = useSidebar()
   // nextco-ui: menù stretto alle icone che si apre e chiude "a molla" con Motion (al posto della transizione CSS)
   const fluido = collapsible === "icon" && variant === "sidebar"
   const larghezza = fluido
@@ -244,6 +250,7 @@ function Sidebar({
 
   return (
     <div
+      key={ripresa}
       className="group peer hidden text-sidebar-foreground md:block"
       data-state={state}
       data-collapsible={state === "collapsed" ? collapsible : ""}
