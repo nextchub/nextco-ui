@@ -14,7 +14,7 @@ export function MenuVoci({ voci, attiva }: { voci: VoceMenu[]; attiva: string | 
         <SidebarMenuItem key={id}>
           <SidebarMenuButton
             render={<a href={href} aria-current={id === attiva ? "location" : undefined} onClick={() => setOpenMobile(false)} />}
-            isActive={id === attiva} tooltip={nome} className={isMobile ? "h-11" : "h-9 group-data-[collapsible=icon]:h-9!"}
+            isActive={id === attiva} tooltip={nome} className={isMobile ? "h-11" : "h-9"}
           >
             <Icona />
             <span>{nome}</span>

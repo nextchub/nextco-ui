@@ -31,7 +31,8 @@ const SIDEBAR_COOKIE_NAME = "sidebar_state"
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7
 const SIDEBAR_WIDTH = "16rem"
 const SIDEBAR_WIDTH_MOBILE = "18rem"
-const SIDEBAR_WIDTH_ICON = "3rem"
+// nextco-ui: logo (32px) con i suoi margini (12 + 10 px per lato) e il bordo: aprendo e chiudendo non si sposta niente
+const SIDEBAR_WIDTH_ICON = "4.8125rem"
 
 type SidebarContextProps = {
   state: "expanded" | "collapsed"
@@ -171,18 +172,6 @@ function Sidebar({
   const molla = ridotto
     ? { duration: 0 }
     : { type: "spring" as const, visualDuration: 0.3, bounce: 0 }
-  // Mentre il menù si muove il contenuto tiene la sua larghezza e si adatta una volta sola alla fine:
-  // ridisegnare i grafici a ogni fotogramma farebbe andare l'animazione a scatti
-  const spazio = React.useRef<HTMLDivElement>(null)
-  const contenuto = () =>
-    spazio.current
-      ?.closest('[data-slot="sidebar-wrapper"]')
-      ?.querySelector<HTMLElement>('[data-slot="sidebar-inset"] > div:last-child')
-  const ferma = () => {
-    const el = contenuto()
-    if (el && !el.style.width) el.style.width = `${el.offsetWidth}px`
-  }
-  const libera = () => contenuto()?.style.removeProperty("width")
 
   if (collapsible === "none") {
     return (
@@ -236,13 +225,10 @@ function Sidebar({
     >
       {/* This is what handles the sidebar gap on desktop */}
       <motion.div
-        ref={spazio}
         data-slot="sidebar-gap"
         initial={false}
         animate={larghezza}
         transition={molla}
-        onAnimationStart={ferma}
-        onAnimationComplete={libera}
         className={cn(
           "relative w-(--sidebar-width) bg-transparent",
           !fluido && "transition-[width] duration-200 ease-linear",
@@ -507,7 +493,7 @@ function SidebarMenuItem({ className, ...props }: React.ComponentProps<"li">) {
 }
 
 const sidebarMenuButtonVariants = cva(
-  "peer/menu-button group/menu-button flex w-full items-center gap-2 overflow-hidden rounded-md p-2 text-left text-sm ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:h-8! group-data-[collapsible=icon]:p-2! hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-open:hover:bg-sidebar-accent data-open:hover:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:font-medium data-active:text-sidebar-accent-foreground [&_svg]:size-4 [&_svg]:shrink-0 [&>span:last-child]:truncate",
+  "peer/menu-button group/menu-button flex w-full items-center gap-2 overflow-hidden rounded-md px-4.5 py-2 text-left text-sm ring-sidebar-ring outline-hidden group-has-data-[sidebar=menu-action]/menu-item:pr-8 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-open:hover:bg-sidebar-accent data-open:hover:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:font-medium data-active:text-sidebar-accent-foreground [&_svg]:size-4 [&_svg]:shrink-0 [&>span:last-child]:truncate [&>span:last-child]:transition-opacity [&>span:last-child]:duration-200 group-data-[collapsible=icon]:[&>span:last-child]:opacity-0",
   {
     variants: {
       variant: {
@@ -518,7 +504,7 @@ const sidebarMenuButtonVariants = cva(
       size: {
         default: "h-8 text-sm",
         sm: "h-7 text-xs",
-        lg: "h-12 text-sm group-data-[collapsible=icon]:p-0!",
+        lg: "h-12 text-sm",
       },
     },
     defaultVariants: {

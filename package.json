@@ -1,6 +1,6 @@
 {
   "name": "nextco-ui",
-  "version": "1.1.0-rc.2",
+  "version": "1.1.0-rc.3",
   "description": "Aspetto comune dei progetti NextCo: tema, logo, menù laterale e barra in alto",
   "type": "module",
   "files": [

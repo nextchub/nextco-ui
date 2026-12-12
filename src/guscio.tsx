@@ -27,12 +27,12 @@ export function Guscio({ titolo, sottotitolo, menu, barra, piede, apertoIniziale
     <TooltipProvider>
       <SidebarProvider defaultOpen={apertoIniziale}>
         <Sidebar collapsible="icon">
-          <SidebarHeader className="px-3 pt-3 group-data-[collapsible=icon]:px-2">
+          <SidebarHeader className="px-3 pt-3">
             <SidebarMenu>
               <SidebarMenuItem>
-                <SidebarMenuButton size="lg" render={<div />} className="h-13 rounded-sm p-2.5 group-data-[collapsible=icon]:h-13! group-data-[collapsible=icon]:w-8! group-data-[collapsible=icon]:p-0!">
+                <SidebarMenuButton size="lg" render={<div />} className="h-13 rounded-sm p-2.5">
                   <LogoNextCo lato={32} />
-                  <div className="grid flex-1 text-left text-sm leading-tight">
+                  <div className="grid min-w-0 flex-1 text-left text-sm leading-tight transition-opacity duration-200 group-data-[collapsible=icon]:opacity-0">
                     <span className="truncate font-semibold">{titolo}</span>
                     {sottotitolo && <span className="truncate text-xs text-muted-foreground">{sottotitolo}</span>}
                   </div>
@@ -40,14 +40,14 @@ export function Guscio({ titolo, sottotitolo, menu, barra, piede, apertoIniziale
               </SidebarMenuItem>
             </SidebarMenu>
           </SidebarHeader>
-          <SidebarSeparator className="mx-3 my-1 data-horizontal:w-auto group-data-[collapsible=icon]:mx-2" />
+          <SidebarSeparator className="mx-3 my-1 data-horizontal:w-auto" />
           <SidebarContent>
-            <SidebarGroup className="px-3 pt-1 group-data-[collapsible=icon]:px-2">{menu}</SidebarGroup>
+            <SidebarGroup className="px-3 pt-1">{menu}</SidebarGroup>
           </SidebarContent>
           {piede && (
             <>
-              <SidebarSeparator className="mx-3 data-horizontal:w-auto group-data-[collapsible=icon]:mx-2" />
-              <SidebarFooter className="p-3 group-data-[collapsible=icon]:px-2">{piede}</SidebarFooter>
+              <SidebarSeparator className="mx-3 data-horizontal:w-auto" />
+              <SidebarFooter className="p-3">{piede}</SidebarFooter>
             </>
           )}
           <SidebarRail />
