@@ -1,6 +1,6 @@
 {
   "name": "nextco-ui",
-  "version": "3.0.1",
+  "version": "3.1.0",
   "description": "Aspetto comune dei progetti NextCo: tema, logo, menù laterale e barra in alto",
   "license": "SEE LICENSE IN LICENSE",
   "type": "module",

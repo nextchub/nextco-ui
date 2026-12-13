@@ -5,7 +5,7 @@ Componenti in Base UI (shadcn stile `base-nova`). Si distribuisce il codice sorg
 
 ## Installazione in un progetto Next.js
 
-1. `npm install github:nextchub/nextco-ui#v3.0.1` (sempre un tag preciso: si cambia tag per aggiornare).
+1. `npm install github:nextchub/nextco-ui#v3.1.0` (sempre un tag preciso: si cambia tag per aggiornare).
 2. `next.config.ts`: `transpilePackages: ["nextco-ui"]`.
 3. `src/app/globals.css`, in cima:
    ```css
@@ -70,13 +70,19 @@ Le crea il progetto, dentro un `layout.tsx` col suo `Guscio`:
 ### Pagina di accesso
 
 ```tsx
-import { CampoPassword, PaginaAccesso } from "nextco-ui";
+import { CampoPassword, PaginaAccesso, Ricordami } from "nextco-ui";
 
 <PaginaAccesso descrizione="Inserisci email e password del tuo account." foto={[foto1, foto2]}>
-  <form>…i campi del progetto…</form>
+  <form>
+    …i campi del progetto…
+    <Ricordami />
+    …bottone Accedi…
+  </form>
 </PaginaAccesso>
 ```
 
+- `Ricordami`: va messa in ogni pagina di accesso, tra i campi e il bottone. Vuota all'inizio; se spuntata il modulo riceve `ricordami=on`.
+  La durata la decide il progetto: con Neon Auth `rememberMe: f.get("ricordami") === "on"` in `signIn.email`.
 - `foto`: immagini importate dal progetto (`import foto1 from "./foto-1.webp"`), consigliate 2000 px; senza, resta solo il modulo.
   In `next.config.ts` serve `images: { qualities: [75, 90] }`.
 
