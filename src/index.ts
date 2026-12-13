@@ -9,4 +9,5 @@ export { MenuVoci, type VoceMenu } from "./menu-voci";
 export type { Utente } from "./utente";
 export { PaginaAccesso } from "./accesso";
 export { CampoPassword } from "./campo-password";
+export { Ricordami } from "./ricordami";
 export { PaginaImpostazioni, PaginaProfilo, PaginaTema, Sezione } from "./impostazioni";
