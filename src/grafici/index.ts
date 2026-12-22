@@ -5,6 +5,7 @@ export { BarXAxis, type BarXAxisProps } from "./bar-x-axis";
 export { BarYAxis, type BarYAxisProps } from "./bar-y-axis";
 export { Grid, type GridProps } from "./grid";
 export { ChartTooltip, type ChartTooltipProps } from "./tooltip/chart-tooltip";
+export { TooltipContent, type TooltipRow } from "./tooltip/tooltip-content";
 export { useChart, useChartHover, useYScale, type Margin, type TooltipData } from "./chart-context";
 export { RingChart, type RingChartProps } from "./ring-chart";
 export { Ring, type RingProps } from "./ring";

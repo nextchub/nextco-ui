@@ -101,6 +101,8 @@ export interface BarChartProps {
   orientation?: BarOrientation;
   /** Whether to stack bars instead of grouping them. Default: false */
   stacked?: boolean;
+  /** nextco-ui: lowest top for the value scale (e.g. a reference line above every bar stays inside the chart). */
+  valueDomainMax?: number;
   /** Gap between stacked bar segments in pixels. Default: 0 */
   stackGap?: number;
   /** When set, tooltip Y positions snap to the top square center (shape variant). */
@@ -123,6 +125,11 @@ export interface BarChartProps {
   yDomainTween?: boolean;
   /** Duration of the data-change tween in ms. Default: 500 */
   yDomainTweenDuration?: number;
+}
+
+// nextco-ui: alza la cima della scala fino a `max` (se più alta dei valori)
+function withValueDomainMax<T extends [number, number]>(domain: T, max?: number): T {
+  return max !== undefined && max > domain[1] ? ([domain[0], max] as T) : domain;
 }
 
 const DEFAULT_MARGIN: Margin = { top: 40, right: 40, bottom: 40, left: 40 };
@@ -290,6 +297,7 @@ interface ChartInnerProps {
   loadingFill?: string;
   yDomainTween: boolean;
   yDomainTweenDuration: number;
+  valueDomainMax?: number;
 }
 
 function ChartInner(props: ChartInnerProps) {
@@ -323,6 +331,7 @@ const ChartCore = memo(function ChartCore({
   loadingFill,
   yDomainTween,
   yDomainTweenDuration,
+  valueDomainMax,
 }: ChartInnerProps) {
   const { tooltipData, setTooltipData, scheduleTooltip, clearTooltip } =
     useScheduledTooltip<TooltipData>();
@@ -432,10 +441,10 @@ const ChartCore = memo(function ChartCore({
   const valueScale = useMemo(() => {
     const range = isHorizontal ? [0, innerWidth] : [innerHeight, 0];
     return scaleLinear()
-      .domain(resolveBarValueDomain(valueExtents))
+      .domain(withValueDomainMax(resolveBarValueDomain(valueExtents), valueDomainMax))
       .nice()
       .range(range);
-  }, [innerWidth, innerHeight, valueExtents, isHorizontal]);
+  }, [innerWidth, innerHeight, valueExtents, isHorizontal, valueDomainMax]);
 
   const yScales = useMemo(() => {
     if (isHorizontal) {
@@ -446,11 +455,14 @@ const ChartCore = memo(function ChartCore({
       data,
       innerHeight,
       resolveDomain: (dataKeys) =>
-        resolveBarValueDomain(
-          collectBarValueExtents(data, domainKeys(dataKeys), stacked)
+        withValueDomainMax(
+          resolveBarValueDomain(
+            collectBarValueExtents(data, domainKeys(dataKeys), stacked)
+          ),
+          valueDomainMax
         ),
     });
-  }, [data, domainKeys, innerHeight, isHorizontal, lines, stacked, valueScale]);
+  }, [data, domainKeys, innerHeight, isHorizontal, lines, stacked, valueScale, valueDomainMax]);
 
   const primaryYScale = getPrimaryYScale(yScales, valueScale);
 
@@ -859,6 +871,7 @@ export function BarChart({
   loadingFill,
   yDomainTween = true,
   yDomainTweenDuration = DEFAULT_Y_DOMAIN_TWEEN_MS,
+  valueDomainMax,
 }: BarChartProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const margin = useStableMargin({ ...DEFAULT_MARGIN, ...marginProp });
@@ -894,6 +907,7 @@ export function BarChart({
               xDataKey={xDataKey}
               yDomainTween={yDomainTween}
               yDomainTweenDuration={yDomainTweenDuration}
+              valueDomainMax={valueDomainMax}
             >
               {children}
             </ChartInner>
