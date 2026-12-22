@@ -1,6 +1,6 @@
 # nextco-ui
 
-Aspetto comune dei progetti NextCo: tema (Chiaro, Scuro, Grigio), logo, menù laterale e barra in alto.
+Aspetto comune dei progetti NextCo: tema (Chiaro, Scuro, Grigio), logo, menù laterale, barra in alto e grafici.
 Componenti in Base UI (shadcn stile `base-nova`). Si distribuisce il codice sorgente: nessuna compilazione.
 
 ## Installazione in un progetto Next.js
@@ -90,6 +90,22 @@ import { CampoPassword, PaginaAccesso, Ricordami } from "nextco-ui";
 
 Nel `src/app/manifest.ts` del progetto: `display: "standalone"` e `display_override: ["window-controls-overlay"]` (tasti della finestra
 dentro la nostra barra). Manifest e icone devono essere raggiungibili senza login.
+
+## Grafici
+
+Grafici di [Bklit](https://bklit.com/docs/components) (licenza MIT, testo in `src/grafici/LICENSE-bklit.txt`) in `src/grafici/`, da un ingresso a parte: chi non li importa non li carica.
+Per ora Bar Chart e Ring Chart; i nostri ritocchi al loro codice sono segnati `nextco-ui:`.
+
+1. Librerie (facoltative nel pacchetto, servono solo a chi usa i grafici): `npm install d3-scale d3-shape @number-flow/react`.
+2. `globals.css`, insieme agli altri `@import`: `@import "nextco-ui/grafici.css";` (colori di base dei grafici, per Chiaro, Scuro e Grigio).
+   Se il progetto non importa `nextco-ui/tema.css`, aggiungere anche `@source "../../node_modules/nextco-ui/src/grafici";`.
+3. I colori delle serie sono del progetto (`--chart-1…5` o variabili proprie, in `:root` e `.dark, .grigio`), passati come `fill`/`color`.
+
+```tsx
+import { BarChart, Bar, Grid, ChartTooltip, RingChart, Ring, RingCenter } from "nextco-ui/grafici";
+```
+
+La durata delle animazioni la sceglie il progetto (`animationDuration`, in millisecondi); con "riduci movimento" Bklit le spegne da sé.
 
 ## Versioni
 
